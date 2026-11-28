@@ -10,7 +10,7 @@ export const PortfolioPage: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [isContactOpen, setIsContactOpen] = useState(false);
 
-  const categories = ['All', 'Web Development', 'Business Website', 'E-Commerce'];
+  const categories = ['All', ...Array.from(new Set(projectsData.map((p) => p.category)))];
 
   const filteredProjects = activeCategory === 'All'
     ? projectsData
@@ -62,23 +62,23 @@ export const PortfolioPage: React.FC = () => {
               onClick={() => setSelectedProject(project)}
               className="group p-5 rounded-3xl bg-[#F8FAFC] border border-[#E5E7EB] hover:border-[#2563EB]/40 transition-all duration-300 flex flex-col justify-between cursor-pointer shadow-sm hover:shadow-xl"
             >
-              <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 mb-5 border border-[#E5E7EB]">
+              <div className="relative aspect-[21/10] w-full rounded-2xl overflow-hidden bg-slate-950 mb-5 border border-[#E5E7EB]">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-3 left-3">
-                  <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/90 backdrop-blur-md text-[#2563EB] border border-[#E5E7EB] shadow-sm">
-                    {project.tag}
-                  </span>
-                </div>
               </div>
 
               <div>
-                <span className="text-xs font-semibold text-[#2563EB] mb-1 block">
-                  {project.category}
-                </span>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-3 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-[#2563EB] border border-blue-200">
+                    {project.tag}
+                  </span>
+                  <span className="text-xs font-semibold text-slate-500">
+                    {project.category}
+                  </span>
+                </div>
                 <h3 className="text-xl font-bold text-[#0B1F4D] mb-2 group-hover:text-[#2563EB] transition-colors">
                   {project.title}
                 </h3>

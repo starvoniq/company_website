@@ -41,11 +41,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         {/* Scrollable Body */}
         <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
           {/* Main Screenshot */}
-          <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#E5E7EB] bg-slate-100">
+          <div className="relative aspect-[21/10] w-full rounded-2xl overflow-hidden border border-[#E5E7EB] bg-slate-950">
             <img
               src={project.image}
               alt={project.title}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain object-center"
             />
           </div>
 
