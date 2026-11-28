@@ -46,15 +46,15 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
         </div>
 
         {/* Responsive grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {projectsData.map((project) => (
             <div
               key={project.id}
               onClick={() => onSelectProject && onSelectProject(project)}
               className="glass-panel-navy rounded-2xl p-4 flex flex-col justify-between group cursor-pointer transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#FFC107]/80 hover:shadow-2xl hover:shadow-black/40"
             >
-              {/* Image Container with 16:10 aspect */}
-              <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-900 mb-4 border border-white/10">
+              {/* Image Container matching wide screenshot aspect */}
+              <div className="relative aspect-[21/10] w-full rounded-xl overflow-hidden bg-slate-950 mb-4 border border-white/10">
                 <img
                   src={project.image}
                   alt={project.title}
@@ -62,7 +62,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
                 />
 
                 {/* Subtle vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-50" />
 
                 {/* Floating Hover Action */}
                 <div className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white group-hover:text-[#FFC107]">
