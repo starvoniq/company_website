@@ -144,6 +144,15 @@ export const projectsData: ProjectItem[] = [
     description: 'An e-commerce and business web presence for a Kenyan footwear brand.',
     link: '#',
   },
+  {
+    id: 'biasharasmart',
+    title: 'BiasharaSmart',
+    category: 'Business Software',
+    tag: 'POS • Inventory • Cash Flow',
+    image: '/images/biasharasmart.jpg',
+    description: 'A POS, inventory, and cash flow platform for businesses to track sales, stock, and profits effortlessly.',
+    link: '#',
+  },
 ];
 
 export const whyChooseUsData = [
