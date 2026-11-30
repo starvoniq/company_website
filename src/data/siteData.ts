@@ -26,7 +26,15 @@ export const statsData: StatItem[] = [
     label: 'Client Satisfaction',
     iconName: 'Star',
   },
-];
+    {
+      id: 'alex-mumina',
+      name: 'Alex Mumina',
+      role: 'Full Stack Engineer',
+      image: '/images/alex-mumina.png',
+      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
+      socials: {},
+    },
+  ];
 
 export const servicesData: ServiceItem[] = [
   {
@@ -89,7 +97,15 @@ export const servicesData: ServiceItem[] = [
     features: ['Security Reviews & Threat Modeling', 'Infrastructure Hardening', 'Identity & Access Controls', 'Monitoring, Resilience & Recovery'],
     technologies: ['Cloud Security', 'Linux', 'IAM', 'Encryption', 'Monitoring', 'Incident Response'],
   },
-];
+    {
+      id: 'alex-mumina',
+      name: 'Alex Mumina',
+      role: 'Full Stack Engineer',
+      image: '/images/alex-mumina.png',
+      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
+      socials: {},
+    },
+  ];
 
 export const projectsData: ProjectItem[] = [
   {
@@ -128,7 +144,15 @@ export const projectsData: ProjectItem[] = [
     description: 'A POS, inventory, and cash flow platform for businesses to track sales, stock, and profits effortlessly.',
     link: '#',
   },
-];
+    {
+      id: 'alex-mumina',
+      name: 'Alex Mumina',
+      role: 'Full Stack Engineer',
+      image: '/images/alex-mumina.png',
+      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
+      socials: {},
+    },
+  ];
 
 export const whyChooseUsData = [
   {
@@ -151,7 +175,15 @@ export const whyChooseUsData = [
     title: 'Scalable & Future-Ready',
     description: 'Our solutions grow with your business and adapt to change.',
   },
-];
+    {
+      id: 'alex-mumina',
+      name: 'Alex Mumina',
+      role: 'Full Stack Engineer',
+      image: '/images/alex-mumina.png',
+      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
+      socials: {},
+    },
+  ];
 
 export const processSteps: ProcessStep[] = [
   { step: '01', title: 'Discovery', description: 'We understand your ideas, goals and challenges.' },
@@ -161,7 +193,15 @@ export const processSteps: ProcessStep[] = [
   { step: '05', title: 'Testing', description: 'We test rigorously to ensure quality.' },
   { step: '06', title: 'Deployment', description: 'We deploy seamlessly and make it live.' },
   { step: '07', title: 'Support', description: 'We provide ongoing support and maintenance.' },
-];
+    {
+      id: 'alex-mumina',
+      name: 'Alex Mumina',
+      role: 'Full Stack Engineer',
+      image: '/images/alex-mumina.png',
+      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
+      socials: {},
+    },
+  ];
 
 export const teamData: TeamMember[] = [
   // CEO
@@ -238,53 +278,41 @@ export const teamData: TeamMember[] = [
       github: 'https://github.com',
     },
   },
-];
+    {
+      id: 'alex-mumina',
+      name: 'Alex Mumina',
+      role: 'Full Stack Engineer',
+      image: '/images/alex-mumina.png',
+      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
+      socials: {},
+    },
+  ];
 
-export const testimonialsData: TestimonialItem[] = [
-  {
-    id: 'hotflames-biogas',
-    author: 'David Mwangi',
-    title: 'Managing Director',
-    company: 'Hotflames Biogas',
-    quote: 'StarVoniq engineered an exceptional digital platform for our clean energy operations. The system makes it seamless for communities and agricultural clients across Kenya to discover, schedule, and maintain biogas installations.',
-    rating: 5,
-  },
-  // Cybersecurity
-  {
-    id: 'jmaster-cladswear',
-    author: 'John Mutisya',
-    title: 'Founder & Creative Director',
-    company: 'JMaster Cladswear',
-    quote: 'The e-commerce platform built by StarVoniq completely transformed our footwear brand online. It delivers ultra-fast performance, high conversion, and a luxury shopping experience our customers love.',
-    rating: 5,
-  },
-  // Tech Lead
-  {
-    id: 'captain-glassmart',
-    author: 'Peter Kiprono',
-    title: 'Operations Director',
-    company: 'Captain Glassmart & Hardware',
-    quote: 'Digitizing our extensive catalog of architectural glass, aluminium, and hardware was no small feat. StarVoniq delivered a dependable, well-structured platform that has driven significant customer inquiries.',
-    rating: 5,
-  },
-  // New Expert - Alex Mumina
-  {
-    id: 'alex-mumina',
-    name: 'Alex Mumina',
-    role: 'Full Stack Engineer',
-    image: '/images/alex-mumina.png',
-    bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
-    socials: {},
-  },
-];
+
 
 export const testimonialsData: TestimonialItem[] = [
   { id: 'mary-wanjiku', author: 'Mary Wanjiku', title: 'CEO', company: 'GreenFarm Solutions', quote: 'StarVoniq transformed our ideas into a powerful platform. Their professionalism, creativity and attention to detail are unmatched.', rating: 5 },
   { id: 'john-maina', author: 'John Maina', title: 'Founder', company: 'BuildFast Ltd', quote: 'The team is extremely reliable and their solutions have helped us automate and scale our operations efficiently.', rating: 5 },
   { id: 'sarah-njeri', author: 'Sarah Njeri', title: 'Marketing Director', company: 'Qare Brands', quote: 'From design to deployment, the experience was smooth and the results exceeded our expectations.', rating: 5 },
-];
+    {
+      id: 'alex-mumina',
+      name: 'Alex Mumina',
+      role: 'Full Stack Engineer',
+      image: '/images/alex-mumina.png',
+      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
+      socials: {},
+    },
+  ];
 
-export const blogPostsData: BlogPost[] = [];
+export const blogPostsData: BlogPost[] = [    {
+      id: 'alex-mumina',
+      name: 'Alex Mumina',
+      role: 'Full Stack Engineer',
+      image: '/images/alex-mumina.png',
+      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
+      socials: {},
+    },
+  ];
 
 export const faqsData = [
   { q: 'How long does a typical software or web development project take?', a: 'Timelines vary depending on complexity: standard web applications typically launch within 3 to 6 weeks, while large-scale enterprise systems or custom AI/IoT platforms take 8 to 16 weeks with agile sprint deliveries.' },
@@ -293,4 +321,12 @@ export const faqsData = [
   { q: 'Do you build IoT and embedded systems?', a: 'Yes. We can bring together sensors, embedded devices, connectivity, cloud or web platforms, and data workflows for monitoring, automation, and control. The design depends on the real-world problem and the environment where the system will operate.' },
   { q: 'Do you help make technology systems more secure and resilient?', a: 'Yes. Security and resilience can be considered throughout a project, including architecture reviews, threat modeling, infrastructure hardening, access controls, monitoring, and recovery planning.' },
   { q: 'What is your project onboarding process?', a: 'We begin with a thorough discovery consultation to understand your business objectives, followed by technical architecture planning, interactive wireframing, sprint development, rigorous testing, and seamless deployment.' },
-];
+    {
+      id: 'alex-mumina',
+      name: 'Alex Mumina',
+      role: 'Full Stack Engineer',
+      image: '/images/alex-mumina.png',
+      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
+      socials: {},
+    },
+  ];
