@@ -119,6 +119,15 @@ export const projectsData: ProjectItem[] = [
     description: 'Comprehensive digital catalog and supplier platform for architectural glass, aluminium fittings, hardware tools, and building solutions.',
     link: 'https://captain-glassmart-hardware.vercel.app',
   },
+  {
+    id: 'biasharasmart',
+    title: 'BiasharaSmart',
+    category: 'Business Software',
+    tag: 'POS • Inventory • Cash Flow',
+    image: '/images/biasharasmart.jpg',
+    description: 'A POS, inventory, and cash flow platform for businesses to track sales, stock, and profits effortlessly.',
+    link: '#',
+  },
 ];
 
 export const whyChooseUsData = [
