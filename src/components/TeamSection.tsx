@@ -1,6 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { teamData } from '../data/siteData';
 
 export const TeamSection: React.FC = () => {
@@ -15,24 +13,14 @@ export const TeamSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Header row with "Meet The Full Team ->" link */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-2 block">
-              OUR TEAM
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B1F4D] leading-tight">
-              The Experts Behind <span className="text-[#2563EB]">StarVoniq.</span>
-            </h2>
-          </div>
-
-          <Link
-            to="/about"
-            className="group inline-flex items-center gap-2 text-xs font-bold text-[#0B1F4D] hover:text-[#2563EB] transition-colors mt-4 sm:mt-0"
-          >
-            <span>Meet The Full Team</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-          </Link>
+        {/* Header row */}
+        <div className="mb-12 sm:mb-16">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-2 block">
+            OUR TEAM
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B1F4D] leading-tight">
+            The Experts Behind <span className="text-[#2563EB]">StarVoniq.</span>
+          </h2>
         </div>
 
         {/* 5 Member Cards Grid */}

@@ -57,3 +57,14 @@ export interface StatItem {
   label: string;
   iconName: string;
 }
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  author: string;
+  date: string;
+  readTime: string;
+  image: string;
+}

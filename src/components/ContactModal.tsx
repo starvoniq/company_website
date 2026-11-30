@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, CheckCircle2, ArrowRight } from 'lucide-react';
+import { X, CheckCircle2, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -13,12 +13,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   defaultService = 'web-dev',
 }) => {
   const [selectedService, setSelectedService] = useState(defaultService);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     company: '',
-    budget: '$5k - $15k',
     message: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -32,17 +33,54 @@ export const ContactModal: React.FC<ContactModalProps> = ({
     { id: 'ai-ml', label: 'Artificial Intelligence & Data' },
     { id: 'security-systems', label: 'Security & Systems' },
     { id: 'design-3d', label: 'Creative Technology' },
-    { id: 'video-creative', label: 'Video & Creative' },
-    { id: 'merchandise-branding', label: 'Merchandise & Branding' },
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      onClose();
-    }, 2500);
+    setIsSubmitting(true);
+    setErrorMessage('');
+
+    try {
+      const serviceObj = services.find((s) => s.id === selectedService);
+      const serviceName = serviceObj ? serviceObj.label : selectedService;
+
+      const submission = new FormData();
+      submission.append('access_key', '7d2c979e-d111-466a-808f-3d14fa182603');
+      submission.append('from_name', 'StarVoniq Quick Contact Modal');
+      submission.append('subject', `New Project Inquiry from ${formData.name} (${serviceName})`);
+      submission.append('name', formData.name);
+      submission.append('email', formData.email);
+      submission.append('phone', formData.phone || 'N/A');
+      submission.append('service', serviceName);
+      submission.append('message', formData.message);
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: submission,
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setIsSubmitted(true);
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          company: '',
+          message: '',
+        });
+        setTimeout(() => {
+          setIsSubmitted(false);
+          onClose();
+        }, 3000);
+      } else {
+        setErrorMessage(data.message || 'Failed to submit inquiry. Please try again.');
+      }
+    } catch {
+      setErrorMessage('Network error occurred. Please check your connection and try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -139,35 +177,17 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Phone / WhatsApp
-                  </label>
-                  <input
-                    type="tel"
-                    placeholder="+254 700 000 000"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] text-[#1E293B] placeholder-slate-400 text-xs focus:outline-none focus:border-[#2563EB] focus:bg-white transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Estimated Budget
-                  </label>
-                  <select
-                    value={formData.budget}
-                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] text-[#1E293B] text-xs focus:outline-none focus:border-[#2563EB] focus:bg-white transition-colors"
-                  >
-                    <option value="<$5k">&lt; $5,000</option>
-                    <option value="$5k - $15k">$5,000 - $15,000</option>
-                    <option value="$15k - $50k">$15,000 - $50,000</option>
-                    <option value="$50k+">$50,000+</option>
-                  </select>
-                </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Phone / WhatsApp
+                </label>
+                <input
+                  type="tel"
+                  placeholder="+254 700 000 000"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] text-[#1E293B] placeholder-slate-400 text-xs focus:outline-none focus:border-[#2563EB] focus:bg-white transition-colors"
+                />
               </div>
 
               <div>
@@ -184,13 +204,30 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 />
               </div>
 
+              {errorMessage && (
+                <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
+
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full bg-[#FFC107] hover:bg-[#F4B400] text-[#0B1F4D] font-bold text-xs uppercase tracking-wider shadow-md shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer transition-all"
+                  disabled={isSubmitting}
+                  className="w-full py-3.5 rounded-full bg-[#FFC107] hover:bg-[#F4B400] disabled:opacity-60 text-[#0B1F4D] font-bold text-xs uppercase tracking-wider shadow-md shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed transition-all"
                 >
-                  <span>Submit Project Inquiry</span>
-                  <ArrowRight className="w-4 h-4 text-[#0B1F4D]" />
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin text-[#0B1F4D]" />
+                      <span>Submitting Inquiry...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Submit Project Inquiry</span>
+                      <ArrowRight className="w-4 h-4 text-[#0B1F4D]" />
+                    </>
+                  )}
                 </button>
               </div>
             </form>

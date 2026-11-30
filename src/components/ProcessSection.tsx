@@ -64,8 +64,7 @@ export const ProcessSection: React.FC = () => {
         
         {/* Title area */}
         <div className="text-left mb-14">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
+          <div className="mb-3">
             <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#2563EB]">
               DELIVERY LIFECYCLE
             </span>
@@ -100,10 +99,6 @@ export const ProcessSection: React.FC = () => {
           {/* Top Status Bar HUD */}
           <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-4 mb-8">
             <div className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
               <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-slate-300">
                 STARVONIQ PIPELINE 7 CONSTELLATION NODES
               </span>

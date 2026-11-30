@@ -115,55 +115,6 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onViewWork }) => {
                 </span>
               </button>
             </div>
-
-            {/* Trusted By Innovators */}
-            <div className="w-full pt-6 border-t border-slate-200/80">
-              <p className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-slate-400 mb-4">
-                ENGINEERED FOR ENTERPRISES & SCALE
-              </p>
-              
-              {/* Company Logo Names */}
-              <div className="flex flex-wrap items-center gap-7 sm:gap-9 opacity-85 grayscale hover:grayscale-0 transition-all duration-300">
-                {/* Microsoft */}
-                <div className="flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors">
-                  <div className="grid grid-cols-2 gap-0.5 w-4 h-4">
-                    <div className="bg-[#f25022] w-1.5 h-1.5" />
-                    <div className="bg-[#7fba00] w-1.5 h-1.5" />
-                    <div className="bg-[#00a4ef] w-1.5 h-1.5" />
-                    <div className="bg-[#ffb900] w-1.5 h-1.5" />
-                  </div>
-                  <span className="text-xs font-semibold tracking-wide">Microsoft</span>
-                </div>
-
-                {/* AWS */}
-                <div className="text-xs font-black tracking-wider text-slate-700 hover:text-[#2563EB] transition-colors">
-                  aws
-                </div>
-
-                {/* Google */}
-                <div className="text-xs font-semibold tracking-wide text-slate-700 hover:text-slate-900 transition-colors">
-                  <span className="text-blue-500">G</span>
-                  <span className="text-red-500">o</span>
-                  <span className="text-yellow-500">o</span>
-                  <span className="text-blue-500">g</span>
-                  <span className="text-green-500">l</span>
-                  <span className="text-red-500">e</span>
-                </div>
-
-                {/* Vercel */}
-                <div className="flex items-center gap-1.5 text-slate-700 hover:text-slate-900 transition-colors">
-                  <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                    <path d="M24 22.525H0l12-21.05 12 21.05z" />
-                  </svg>
-                  <span className="text-xs font-bold tracking-tight">vercel</span>
-                </div>
-
-                {/* Intel */}
-                <div className="text-xs font-black tracking-tight text-slate-700 hover:text-[#2563EB] transition-colors">
-                  intel.
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Right Column: High-Tech Video Showcase with Floating Telemetry HUD */}

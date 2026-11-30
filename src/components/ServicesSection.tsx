@@ -6,8 +6,6 @@ import {
   Wifi,
   Cpu,
   Layers,
-  Video,
-  Shirt,
   ShieldCheck,
   ArrowRight,
 } from 'lucide-react';
@@ -30,12 +28,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         return <Cpu className="w-5 h-5 text-[#F4B400]" />;
       case 'design-3d':
         return <Layers className="w-5 h-5 text-[#2563EB]" />;
-      case 'video-creative':
-        return <Video className="w-5 h-5 text-[#3B82F6]" />;
       case 'security-systems':
         return <ShieldCheck className="w-5 h-5 text-[#0B1F4D]" />;
-      case 'merchandise-branding':
-        return <Shirt className="w-5 h-5 text-[#FFC107]" />;
       default:
         return <Globe className="w-5 h-5 text-[#2563EB]" />;
     }
@@ -79,20 +73,17 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
           {/* Right Column: Services Cards Grid */}
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {servicesData.map((service, index) => (
+            {servicesData.map((service) => (
               <div
                 key={service.id}
                 onClick={() => onSelectService && onSelectService(service.id)}
                 className="group relative p-6 bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl hover:shadow-blue-950/5 hover:border-[#2563EB]/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-5">
+                  <div className="mb-5">
                     <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center group-hover:bg-blue-50 group-hover:border-blue-200 transition-colors">
                       {getIcon(service.id)}
                     </div>
-                    <span className="text-[10px] font-mono text-slate-400 group-hover:text-[#2563EB] transition-colors">
-                      0{index + 1} //
-                    </span>
                   </div>
 
                   <h3 className="text-base font-bold text-[#0B1F4D] mb-2 group-hover:text-[#2563EB] transition-colors">
