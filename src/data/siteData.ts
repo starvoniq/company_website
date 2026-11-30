@@ -1,4 +1,4 @@
-import type { ServiceItem, ProjectItem, TeamMember, TestimonialItem, ProcessStep, StatItem } from '../types';
+import type { ServiceItem, ProjectItem, TeamMember, TestimonialItem, ProcessStep, StatItem, BlogPost } from '../types';
 
 export const statsData: StatItem[] = [
   {
@@ -310,38 +310,7 @@ export const testimonialsData: TestimonialItem[] = [
   },
 ];
 
-export const blogPostsData = [
-  {
-    id: '1',
-    title: 'How Generative AI is Reshaping Enterprise Workflows in 2026',
-    excerpt: 'Explore how modern businesses are moving from basic prompt engineering to autonomous, multi-agent AI ecosystems.',
-    category: 'Artificial Intelligence',
-    author: 'Ronald Mutua',
-    date: 'Sep 24, 2026',
-    readTime: '6 min read',
-    image: '/images/project-ai-bot.png',
-  },
-  {
-    id: '2',
-    title: 'Designing Ultra-Low Latency IoT Architectures for Agritech',
-    excerpt: 'Field insights on deploying solar-powered LoRaWAN mesh networks for automated irrigation in arid climates.',
-    category: 'IoT & Hardware',
-    author: 'Mathias Kieti',
-    date: 'Sep 18, 2026',
-    readTime: '8 min read',
-    image: '/images/project-irrigation.png',
-  },
-  {
-    id: '3',
-    title: 'The Shift to Edge Computing in Modern Web Applications',
-    excerpt: 'Why distributed edge functions and global caching are critical for modern e-commerce conversion rates.',
-    category: 'Web Architecture',
-    author: 'Faith Mutua',
-    date: 'Sep 10, 2026',
-    readTime: '5 min read',
-    image: '/images/project-school.png',
-  },
-];
+export const blogPostsData: BlogPost[] = [];
 
 export const faqsData = [
   {

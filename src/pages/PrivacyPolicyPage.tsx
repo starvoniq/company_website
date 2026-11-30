@@ -13,7 +13,7 @@ export const PrivacyPolicyPage: React.FC = () => {
       <section className="mb-6">
         <h2 className="text-xl font-semibold mb-2">1. Information We Collect</h2>
         <p className="mb-2">
-          We may collect personal information that you voluntarily provide when you contact us through our website forms, request a consultation, or communicate with us directly, such as your name, email address, phone or WhatsApp number, service of interest, estimated budget, and project details or messages.
+          We may collect personal information that you voluntarily provide when you contact us through our website forms, request a consultation, or communicate with us directly, such as your name, email address, phone or WhatsApp number, service of interest, and project details or messages.
         </p>
         <p>
           We may also collect general technical and usage data, such as browser type, device information, pages visited, and performance metrics, to maintain and improve our website performance.

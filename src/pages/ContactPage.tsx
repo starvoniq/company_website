@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, CheckCircle2, ChevronDown, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, CheckCircle2, ChevronDown, Send, Loader2, AlertCircle } from 'lucide-react';
 import { faqsData } from '../data/siteData';
 
 export const ContactPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -13,19 +15,48 @@ export const ContactPage: React.FC = () => {
     message: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        service: 'Web Development',
-        message: '',
+    setIsSubmitting(true);
+    setErrorMessage('');
+
+    try {
+      const submission = new FormData();
+      submission.append('access_key', '7d2c979e-d111-466a-808f-3d14fa182603');
+      submission.append('from_name', 'StarVoniq Contact Form');
+      submission.append('subject', `New Project Inquiry from ${formData.name} (${formData.service})`);
+      submission.append('name', formData.name);
+      submission.append('email', formData.email);
+      submission.append('phone', formData.phone || 'N/A');
+      submission.append('service', formData.service);
+      submission.append('message', formData.message);
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: submission,
       });
-    }, 4000);
+
+      const data = await response.json();
+      if (data.success) {
+        setIsSubmitted(true);
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          service: 'Web Development',
+          message: '',
+        });
+        setTimeout(() => {
+          setIsSubmitted(false);
+        }, 5000);
+      } else {
+        setErrorMessage(data.message || 'Failed to send message. Please try again.');
+      }
+    } catch {
+      setErrorMessage('Network error occurred. Please check your connection and try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -174,8 +205,6 @@ export const ContactPage: React.FC = () => {
                         <option value="Artificial Intelligence & Data">Artificial Intelligence & Data</option>
                         <option value="Security & Systems">Security & Systems</option>
                         <option value="Creative Technology">Creative Technology</option>
-                        <option value="Video & Creative">Video & Creative</option>
-                        <option value="Merchandise & Corporate Branding">Merchandise & Corporate Branding</option>
                       </select>
                     </div>
                   </div>
@@ -194,12 +223,29 @@ export const ContactPage: React.FC = () => {
                     />
                   </div>
 
+                  {errorMessage && (
+                    <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs">
+                      <AlertCircle className="w-4 h-4 shrink-0" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-full bg-[#FFC107] hover:bg-[#F4B400] text-[#0B1F4D] font-bold text-xs uppercase tracking-wider shadow-md shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer transition-all"
+                    disabled={isSubmitting}
+                    className="w-full py-3.5 rounded-full bg-[#FFC107] hover:bg-[#F4B400] disabled:opacity-60 text-[#0B1F4D] font-bold text-xs uppercase tracking-wider shadow-md shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed transition-all"
                   >
-                    <span>Send Message</span>
-                    <Send className="w-4 h-4 text-[#0B1F4D]" />
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin text-[#0B1F4D]" />
+                        <span>Sending Message...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Send Message</span>
+                        <Send className="w-4 h-4 text-[#0B1F4D]" />
+                      </>
+                    )}
                   </button>
                 </form>
               )}
