@@ -179,41 +179,13 @@ export const whyChooseUsData = [
 ];
 
 export const processSteps: ProcessStep[] = [
-  {
-    step: '01',
-    title: 'Discovery',
-    description: 'We understand your ideas, goals and challenges.',
-  },
-  {
-    step: '02',
-    title: 'Planning',
-    description: 'We define the roadmap and craft the perfect strategy.',
-  },
-  {
-    step: '03',
-    title: 'Design',
-    description: 'We design intuitive and engaging experiences.',
-  },
-  {
-    step: '04',
-    title: 'Development',
-    description: 'We build powerful and scalable solutions.',
-  },
-  {
-    step: '05',
-    title: 'Testing',
-    description: 'We test rigorously to ensure quality.',
-  },
-  {
-    step: '06',
-    title: 'Deployment',
-    description: 'We deploy seamlessly and make it live.',
-  },
-  {
-    step: '07',
-    title: 'Support',
-    description: 'We provide ongoing support and maintenance.',
-  },
+  { step: '01', title: 'Discovery', description: 'We understand your ideas, goals and challenges.' },
+  { step: '02', title: 'Planning', description: 'We define the roadmap and craft the perfect strategy.' },
+  { step: '03', title: 'Design', description: 'We design intuitive and engaging experiences.' },
+  { step: '04', title: 'Development', description: 'We build powerful and scalable solutions.' },
+  { step: '05', title: 'Testing', description: 'We test rigorously to ensure quality.' },
+  { step: '06', title: 'Deployment', description: 'We deploy seamlessly and make it live.' },
+  { step: '07', title: 'Support', description: 'We provide ongoing support and maintenance.' },
 ];
 
 export const teamData: TeamMember[] = [
@@ -224,11 +196,7 @@ export const teamData: TeamMember[] = [
     role: 'CEO',
     image: '/images/faith-mutua.jpg',
     bio: 'Visionary tech leader with over 8 years steering high-impact digital ventures and engineering ecosystems across Africa.',
-    socials: {
-      linkedin: 'https://linkedin.com',
-      twitter: 'https://twitter.com',
-      github: 'https://github.com',
-    },
+    socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', github: 'https://github.com' },
   },
   // COO
   {
@@ -237,11 +205,7 @@ export const teamData: TeamMember[] = [
     role: 'Chief Operating Officer',
     image: '/images/matthias-kieti.jpg',
     bio: 'Operational strategist orchestrating product delivery, business expansion, and cross-functional technology initiatives.',
-    socials: {
-      linkedin: 'https://linkedin.com',
-      twitter: 'https://twitter.com',
-      github: 'https://github.com',
-    },
+    socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', github: 'https://github.com' },
   },
   // Vice President
   {
@@ -250,10 +214,7 @@ export const teamData: TeamMember[] = [
     role: 'Vice President',
     image: '/images/morris-karema.jpg',
     bio: 'Dynamic leader focused on strategic growth, corporate partnerships, and scaling organizational capabilities.',
-    socials: {
-      linkedin: 'https://linkedin.com',
-      twitter: 'https://twitter.com',
-    },
+    socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com' },
   },
   // CTO
   {
@@ -262,135 +223,63 @@ export const teamData: TeamMember[] = [
     role: 'CTO',
     image: '/images/ronald-m-mwau.jpg',
     bio: 'Full-stack systems architect leading distributed infrastructure, cloud platforms, and engineering best practices.',
-    socials: {
-      linkedin: 'https://linkedin.com',
-      twitter: 'https://twitter.com',
-      github: 'https://github.com',
-    },
+    socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', github: 'https://github.com' },
   },
-// Chief Product Officer
-    {
-      id: 'joseph-seko',
-      name: 'Joseph Seko',
-      role: 'Chief Product Officer',
-      image: '/images/joseph-seko.jpg',
-      bio: 'Product visionary driving innovation, user experience, and the strategic direction of our digital solutions.',
-      socials: {
-        linkedin: 'https://linkedin.com',
-        twitter: 'https://twitter.com',
-        github: 'https://github.com',
-      },
-    },
-    // Cybersecurity
-    {
-      id: 'james-mukuvi',
-      name: 'James Mukuvi',
-      role: 'Cybersecurity',
-      image: '/images/james-mukuvi.jpg',
-      bio: 'Security researcher specializing in threat modeling, infrastructure hardening, compliance, and penetration testing.',
-      socials: {
-        linkedin: 'https://linkedin.com',
-        twitter: 'https://twitter.com',
-        email: 'james@starvoniq.com',
-      },
-    },
-    // Tech Lead
-    {
-      id: 'justin-maingi',
-      name: 'Justin Maingi',
-      role: 'Tech Lead',
-      image: '/images/justin-maingi.jpg',
-      bio: 'Expert software engineer driving technical architecture, innovative solutions, and leading agile development teams.',
-      socials: {
-        linkedin: 'https://linkedin.com',
-        github: 'https://github.com',
-      },
-    },
+  // Chief Product Officer
+  {
+    id: 'joseph-seko',
+    name: 'Joseph Seko',
+    role: 'Chief Product Officer',
+    image: '/images/joseph-seko.jpg',
+    bio: 'Product visionary driving innovation, user experience, and the strategic direction of our digital solutions.',
+    socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', github: 'https://github.com' },
+  },
+  // Cybersecurity
+  {
+    id: 'james-mukuvi',
+    name: 'James Mukuvi',
+    role: 'Cybersecurity',
+    image: '/images/james-mukuvi.jpg',
+    bio: 'Security researcher specializing in threat modeling, infrastructure hardening, compliance, and penetration testing.',
+    socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', email: 'james@starvoniq.com' },
+  },
+  // Tech Lead
+  {
+    id: 'justin-maingi',
+    name: 'Justin Maingi',
+    role: 'Tech Lead',
+    image: '/images/justin-maingi.jpg',
+    bio: 'Expert software engineer driving technical architecture, innovative solutions, and leading agile development teams.',
+    socials: { linkedin: 'https://linkedin.com', github: 'https://github.com' },
+  },
+  // New Expert - Alex Mumina
+  {
+    id: 'alex-mumina',
+    name: 'Alex Mumina',
+    role: 'Full Stack Engineer',
+    image: '/images/alex-mumina.jpg',
+    bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
+    socials: {},
+  },
 ];
 
 export const testimonialsData: TestimonialItem[] = [
-  {
-    id: 'mary-wanjiku',
-    author: 'Mary Wanjiku',
-    title: 'CEO',
-    company: 'GreenFarm Solutions',
-    quote: 'StarVoniq transformed our ideas into a powerful platform. Their professionalism, creativity and attention to detail are unmatched.',
-    rating: 5,
-  },
-  {
-    id: 'john-maina',
-    author: 'John Maina',
-    title: 'Founder',
-    company: 'BuildFast Ltd',
-    quote: 'The team is extremely reliable and their solutions have helped us automate and scale our operations efficiently.',
-    rating: 5,
-  },
-  {
-    id: 'sarah-njeri',
-    author: 'Sarah Njeri',
-    title: 'Marketing Director',
-    company: 'Qare Brands',
-    quote: 'From design to deployment, the experience was smooth and the results exceeded our expectations.',
-    rating: 5,
-  },
+  { id: 'mary-wanjiku', author: 'Mary Wanjiku', title: 'CEO', company: 'GreenFarm Solutions', quote: 'StarVoniq transformed our ideas into a powerful platform. Their professionalism, creativity and attention to detail are unmatched.', rating: 5 },
+  { id: 'john-maina', author: 'John Maina', title: 'Founder', company: 'BuildFast Ltd', quote: 'The team is extremely reliable and their solutions have helped us automate and scale our operations efficiently.', rating: 5 },
+  { id: 'sarah-njeri', author: 'Sarah Njeri', title: 'Marketing Director', company: 'Qare Brands', quote: 'From design to deployment, the experience was smooth and the results exceeded our expectations.', rating: 5 },
 ];
 
 export const blogPostsData = [
-  {
-    id: '1',
-    title: 'How Generative AI is Reshaping Enterprise Workflows in 2026',
-    excerpt: 'Explore how modern businesses are moving from basic prompt engineering to autonomous, multi-agent AI ecosystems.',
-    category: 'Artificial Intelligence',
-    author: 'Ronald Mutua',
-    date: 'Sep 24, 2026',
-    readTime: '6 min read',
-    image: '/images/project-ai-bot.png',
-  },
-  {
-    id: '2',
-    title: 'Designing Ultra-Low Latency IoT Architectures for Agritech',
-    excerpt: 'Field insights on deploying solar-powered LoRaWAN mesh networks for automated irrigation in arid climates.',
-    category: 'IoT & Hardware',
-    author: 'Mathias Kieti',
-    date: 'Sep 18, 2026',
-    readTime: '8 min read',
-    image: '/images/project-irrigation.png',
-  },
-  {
-    id: '3',
-    title: 'The Shift to Edge Computing in Modern Web Applications',
-    excerpt: 'Why distributed edge functions and global caching are critical for modern e-commerce conversion rates.',
-    category: 'Web Architecture',
-    author: 'Faith Mutua',
-    date: 'Sep 10, 2026',
-    readTime: '5 min read',
-    image: '/images/project-school.png',
-  },
+  { id: '1', title: 'How Generative AI is Reshaping Enterprise Workflows in 2026', excerpt: 'Explore how modern businesses are moving from basic prompt engineering to autonomous, multi-agent AI ecosystems.', category: 'Artificial Intelligence', author: 'Ronald Mutua', date: 'Sep 24, 2026', readTime: '6 min read', image: '/images/project-ai-bot.png' },
+  { id: '2', title: 'Designing Ultra-Low Latency IoT Architectures for Agritech', excerpt: 'Field insights on deploying solar-powered LoRaWAN mesh networks for automated irrigation in arid climates.', category: 'IoT & Hardware', author: 'Mathias Kieti', date: 'Sep 18, 2026', readTime: '8 min read', image: '/images/project-irrigation.png' },
+  { id: '3', title: 'The Shift to Edge Computing in Modern Web Applications', excerpt: 'Why distributed edge functions and global caching are critical for modern e-commerce conversion rates.', category: 'Web Architecture', author: 'Faith Mutua', date: 'Sep 10, 2026', readTime: '5 min read', image: '/images/project-school.png' },
 ];
 
 export const faqsData = [
-  {
-    q: 'How long does a typical software or web development project take?',
-    a: 'Timelines vary depending on complexity: standard web applications typically launch within 3 to 6 weeks, while large-scale enterprise systems or custom AI/IoT platforms take 8 to 16 weeks with agile sprint deliveries.',
-  },
-  {
-    q: 'Do you offer ongoing maintenance and post-launch support?',
-    a: 'Yes, absolutely. We provide tailored SLA packages covering 24/7 uptime monitoring, security patching, performance optimization, and continuous feature updates.',
-  },
-  {
-    q: 'Where is StarVoniq located?',
-    a: 'Our headquarters is in Nairobi, Kenya. We work with organizations across East Africa and internationally to design and engineer connected technology, from digital platforms and data systems to IoT and AI.',
-  },
-  {
-    q: 'Do you build IoT and embedded systems?',
-    a: 'Yes. We can bring together sensors, embedded devices, connectivity, cloud or web platforms, and data workflows for monitoring, automation, and control. The design depends on the real-world problem and the environment where the system will operate.',
-  },
-  {
-    q: 'Do you help make technology systems more secure and resilient?',
-    a: 'Yes. Security and resilience can be considered throughout a project, including architecture reviews, threat modeling, infrastructure hardening, access controls, monitoring, and recovery planning.',
-  },
-  {
-    q: 'What is your project onboarding process?',
-    a: 'We begin with a thorough discovery consultation to understand your business objectives, followed by technical architecture planning, interactive wireframing, sprint development, rigorous testing, and seamless deployment.',
-  },
+  { q: 'How long does a typical software or web development project take?', a: 'Timelines vary depending on complexity: standard web applications typically launch within 3 to 6 weeks, while large-scale enterprise systems or custom AI/IoT platforms take 8 to 16 weeks with agile sprint deliveries.' },
+  { q: 'Do you offer ongoing maintenance and post-launch support?', a: 'Yes, absolutely. We provide tailored SLA packages covering 24/7 uptime monitoring, security patching, performance optimization, and continuous feature updates.' },
+  { q: 'Where is StarVoniq located?', a: 'Our headquarters is in Nairobi, Kenya. We work with organizations across East Africa and internationally to design and engineer connected technology, from digital platforms and data systems to IoT and AI.' },
+  { q: 'Do you build IoT and embedded systems?', a: 'Yes. We can bring together sensors, embedded devices, connectivity, cloud or web platforms, and data workflows for monitoring, automation, and control. The design depends on the real-world problem and the environment where the system will operate.' },
+  { q: 'Do you help make technology systems more secure and resilient?', a: 'Yes. Security and resilience can be considered throughout a project, including architecture reviews, threat modeling, infrastructure hardening, access controls, monitoring, and recovery planning.' },
+  { q: 'What is your project onboarding process?', a: 'We begin with a thorough discovery consultation to understand your business objectives, followed by technical architecture planning, interactive wireframing, sprint development, rigorous testing, and seamless deployment.' },
 ];
