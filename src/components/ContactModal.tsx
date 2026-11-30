@@ -32,8 +32,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({
     { id: 'ai-ml', label: 'Artificial Intelligence & Data' },
     { id: 'security-systems', label: 'Security & Systems' },
     { id: 'design-3d', label: 'Creative Technology' },
-    { id: 'video-creative', label: 'Video & Creative' },
-    { id: 'merchandise-branding', label: 'Merchandise & Branding' },
   ];
 
   const handleSubmit = (e: React.FormEvent) => {

@@ -89,60 +89,35 @@ export const servicesData: ServiceItem[] = [
     features: ['Security Reviews & Threat Modeling', 'Infrastructure Hardening', 'Identity & Access Controls', 'Monitoring, Resilience & Recovery'],
     technologies: ['Cloud Security', 'Linux', 'IAM', 'Encryption', 'Monitoring', 'Incident Response'],
   },
-  {
-    id: 'video-creative',
-    title: 'Video & Creative',
-    description: 'High-impact videos and creative content that tell your story perfectly.',
-    iconName: 'Film',
-    accentColor: 'from-violet-500/20 to-violet-500/5 text-violet-400 border-violet-500/20',
-    badge: 'Media',
-    features: ['Motion Graphics & VFX', 'Product Explainer Videos', 'Commercial Branding', 'Interactive Storytelling'],
-    technologies: ['After Effects', 'Premiere Pro', 'DaVinci Resolve', 'Audition'],
-  },
-  {
-    id: 'merchandise-branding',
-    title: 'Merchandise & Corporate Branding',
-    description: 'Custom corporate merchandise, premium apparel, promotional swag kits, and executive branded gifts.',
-    iconName: 'Shirt',
-    accentColor: 'from-amber-500/20 to-amber-500/5 text-amber-400 border-amber-500/20',
-    badge: 'Additional Service',
-    features: [
-      'Custom Corporate Apparel (Hoodies, Polos, Tees, Caps)',
-      'High-Precision Embroidery & Direct-to-Film (DTF) Printing',
-      'Event Swag Kits & Welcome Onboarding Packages',
-      'Branded Drinkware, Tech Accessories & Executive Gifting',
-    ],
-    technologies: ['Screen Printing', 'Precision Embroidery', 'DTF Printing', 'Laser Engraving', 'Sublimation', 'Vector Production'],
-  },
 ];
 
 export const projectsData: ProjectItem[] = [
   {
-    id: 'hotflame-biogas-narok',
-    title: 'Hotflame Biogas Narok',
-    category: 'Business Website',
-    tag: 'Business Website',
+    id: 'hotflame-biogas',
+    title: 'Hotflames Biogas',
+    category: 'Clean Energy',
+    tag: 'Clean Energy Platform',
     image: '/images/hotflamesbiogas.png',
-    description: 'A business website for Hotflame Biogas Narok.',
-    link: '#',
+    description: 'Modern clean-energy platform providing biogas plant systems, installation, appliance setup, and sustainable agricultural support in Kenya.',
+    link: 'https://biogas-system-tau.vercel.app/',
+  },
+  {
+    id: 'jmaster-cladswear',
+    title: 'JMaster Cladswear',
+    category: 'E-Commerce',
+    tag: 'E-Commerce Platform',
+    image: '/images/kenyan-footwear.png',
+    description: "Kenya's premium footwear e-commerce storefront showcasing authentic sneakers, formal shoes, boots, and luxury craftsmanship.",
+    link: 'https://j-master-cladswear.vercel.app/',
   },
   {
     id: 'captain-glassmart-hardware',
     title: 'Captain Glassmart & Hardware',
-    category: 'Business Website',
-    tag: 'Business Website',
+    category: 'Building & Hardware',
+    tag: 'Commercial Platform',
     image: '/images/captain-glassmart.png',
-    description: 'A business website for Captain Glassmart & Hardware.',
-    link: '#',
-  },
-  {
-    id: 'kenyan-footwear-website',
-    title: 'Kenyan Footwear Website',
-    category: 'E-Commerce',
-    tag: 'E-Commerce / Business Website',
-    image: '/images/kenyan-footwear.png',
-    description: 'An e-commerce and business web presence for a Kenyan footwear brand.',
-    link: '#',
+    description: 'Comprehensive digital catalog and supplier platform for architectural glass, aluminium fittings, hardware tools, and building solutions.',
+    link: 'https://captain-glassmart-hardware.vercel.app',
   },
 ];
 
@@ -226,7 +201,7 @@ export const teamData: TeamMember[] = [
     id: 'matthias-kieti',
     name: 'Matthias Kieti',
     role: 'Chief Operating Officer',
-    image: '/images/matthias-kieti.jpg',
+    image: '/images/matthias-kieti.png',
     bio: 'Operational strategist orchestrating product delivery, business expansion, and cross-functional technology initiatives.',
     socials: {
       linkedin: 'https://linkedin.com',
@@ -234,11 +209,11 @@ export const teamData: TeamMember[] = [
       github: 'https://github.com',
     },
   },
-  // Vice President
+  // Chief Finance Officer
   {
     id: 'morris-karema',
     name: 'Morris Karema',
-    role: 'Vice President',
+    role: 'Chief Finance Officer',
     image: '/images/morris-karema.jpg',
     bio: 'Dynamic leader focused on strategic growth, corporate partnerships, and scaling organizational capabilities.',
     socials: {
@@ -246,11 +221,11 @@ export const teamData: TeamMember[] = [
       twitter: 'https://twitter.com',
     },
   },
-  // CTO
+  // Chief Technology Officer
   {
     id: 'ronald-m-mwau',
     name: 'Ronald M. Mwau',
-    role: 'CTO',
+    role: 'Chief Technology Officer',
     image: '/images/ronald-m-mwau.jpg',
     bio: 'Full-stack systems architect leading distributed infrastructure, cloud platforms, and engineering best practices.',
     socials: {
@@ -259,69 +234,69 @@ export const teamData: TeamMember[] = [
       github: 'https://github.com',
     },
   },
-// Chief Product Officer
-    {
-      id: 'joseph-seko',
-      name: 'Joseph Seko',
-      role: 'Chief Product Officer',
-      image: '/images/joseph-seko.jpg',
-      bio: 'Product visionary driving innovation, user experience, and the strategic direction of our digital solutions.',
-      socials: {
-        linkedin: 'https://linkedin.com',
-        twitter: 'https://twitter.com',
-        github: 'https://github.com',
-      },
+  // Chief Product Officer
+  {
+    id: 'joseph-seko',
+    name: 'Joseph Seko',
+    role: 'Chief Product Officer',
+    image: '/images/joseph-seko.jpg',
+    bio: 'Product visionary driving innovation, user experience, and the strategic direction of our digital solutions.',
+    socials: {
+      linkedin: 'https://linkedin.com',
+      twitter: 'https://twitter.com',
+      github: 'https://github.com',
     },
-    // Cybersecurity
-    {
-      id: 'james-mukuvi',
-      name: 'James Mukuvi',
-      role: 'Cybersecurity',
-      image: '/images/james-mukuvi.jpg',
-      bio: 'Security researcher specializing in threat modeling, infrastructure hardening, compliance, and penetration testing.',
-      socials: {
-        linkedin: 'https://linkedin.com',
-        twitter: 'https://twitter.com',
-        email: 'james@starvoniq.com',
-      },
+  },
+  // Cybersecurity
+  {
+    id: 'james-mukuvi',
+    name: 'James Mukuvi',
+    role: 'Cybersecurity',
+    image: '/images/james-mukuvi.jpg',
+    bio: 'Security researcher specializing in threat modeling, infrastructure hardening, compliance, and penetration testing.',
+    socials: {
+      linkedin: 'https://linkedin.com',
+      twitter: 'https://twitter.com',
+      email: 'james@starvoniq.com',
     },
-    // Tech Lead
-    {
-      id: 'justin-maingi',
-      name: 'Justin Maingi',
-      role: 'Tech Lead',
-      image: '/images/justin-maingi.jpg',
-      bio: 'Expert software engineer driving technical architecture, innovative solutions, and leading agile development teams.',
-      socials: {
-        linkedin: 'https://linkedin.com',
-        github: 'https://github.com',
-      },
+  },
+  // AI Research Engineer
+  {
+    id: 'justin-maingi',
+    name: 'Justin Maingi',
+    role: 'AI Research Engineer',
+    image: '/images/justin-maingi.jpg',
+    bio: 'Expert software engineer driving technical architecture, innovative solutions, and leading agile development teams.',
+    socials: {
+      linkedin: 'https://linkedin.com',
+      github: 'https://github.com',
     },
+  },
 ];
 
 export const testimonialsData: TestimonialItem[] = [
   {
-    id: 'mary-wanjiku',
-    author: 'Mary Wanjiku',
-    title: 'CEO',
-    company: 'GreenFarm Solutions',
-    quote: 'StarVoniq transformed our ideas into a powerful platform. Their professionalism, creativity and attention to detail are unmatched.',
+    id: 'hotflames-biogas',
+    author: 'David Mwangi',
+    title: 'Managing Director',
+    company: 'Hotflames Biogas',
+    quote: 'StarVoniq engineered an exceptional digital platform for our clean energy operations. The system makes it seamless for communities and agricultural clients across Kenya to discover, schedule, and maintain biogas installations.',
     rating: 5,
   },
   {
-    id: 'john-maina',
-    author: 'John Maina',
-    title: 'Founder',
-    company: 'BuildFast Ltd',
-    quote: 'The team is extremely reliable and their solutions have helped us automate and scale our operations efficiently.',
+    id: 'jmaster-cladswear',
+    author: 'John Mutisya',
+    title: 'Founder & Creative Director',
+    company: 'JMaster Cladswear',
+    quote: 'The e-commerce platform built by StarVoniq completely transformed our footwear brand online. It delivers ultra-fast performance, high conversion, and a luxury shopping experience our customers love.',
     rating: 5,
   },
   {
-    id: 'sarah-njeri',
-    author: 'Sarah Njeri',
-    title: 'Marketing Director',
-    company: 'Qare Brands',
-    quote: 'From design to deployment, the experience was smooth and the results exceeded our expectations.',
+    id: 'captain-glassmart',
+    author: 'Peter Kiprono',
+    title: 'Operations Director',
+    company: 'Captain Glassmart & Hardware',
+    quote: 'Digitizing our extensive catalog of architectural glass, aluminium, and hardware was no small feat. StarVoniq delivered a dependable, well-structured platform that has driven significant customer inquiries.',
     rating: 5,
   },
 ];

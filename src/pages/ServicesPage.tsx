@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { servicesData } from '../data/siteData';
 import { ContactModal } from '../components/ContactModal';
-import { ArrowRight, CheckCircle2, Code2, Globe, Wifi, Cpu, Layers, Video, Shirt, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Code2, Globe, Wifi, Cpu, Layers, ShieldCheck } from 'lucide-react';
 
 export const ServicesPage: React.FC = () => {
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -19,12 +19,8 @@ export const ServicesPage: React.FC = () => {
         return <Cpu className="w-6 h-6 text-[#F4B400]" />;
       case 'design-3d':
         return <Layers className="w-6 h-6 text-[#2563EB]" />;
-      case 'video-creative':
-        return <Video className="w-6 h-6 text-[#3B82F6]" />;
       case 'security-systems':
         return <ShieldCheck className="w-6 h-6 text-[#0B1F4D]" />;
-      case 'merchandise-branding':
-        return <Shirt className="w-6 h-6 text-[#FFC107]" />;
       default:
         return <Globe className="w-6 h-6 text-[#2563EB]" />;
     }

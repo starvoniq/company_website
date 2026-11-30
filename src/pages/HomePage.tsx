@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Hero } from '../components/Hero';
-import { StatsRow } from '../components/StatsRow';
 import { ServicesSection } from '../components/ServicesSection';
 import { WorkSection } from '../components/WorkSection';
 import { WhyChooseUs } from '../components/WhyChooseUs';
@@ -9,13 +8,10 @@ import { TeamSection } from '../components/TeamSection';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 import { CtaBanner } from '../components/CtaBanner';
 import { ContactModal } from '../components/ContactModal';
-import { ProjectModal } from '../components/ProjectModal';
-import type { ProjectItem } from '../types';
 
 export const HomePage: React.FC = () => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('web-dev');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const handleStartProject = (serviceId = 'web-dev') => {
     setSelectedService(serviceId);
@@ -37,18 +33,13 @@ export const HomePage: React.FC = () => {
         onViewWork={handleViewWork}
       />
 
-      {/* 2. Key Stats Row */}
-      <StatsRow />
-
       {/* 3. Services Section (connected technology capabilities) */}
       <ServicesSection
         onSelectService={(serviceId) => handleStartProject(serviceId)}
       />
 
-      {/* 4. Portfolio Section ("Projects That Make An Impact.") */}
-      <WorkSection
-        onSelectProject={(project) => setSelectedProject(project)}
-      />
+      {/* 4. Portfolio Section ("Selected Work") */}
+      <WorkSection />
 
       {/* 5. Value Proposition ("We Don't Just Build. We Solve.") */}
       <WhyChooseUs />
@@ -73,15 +64,6 @@ export const HomePage: React.FC = () => {
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
         defaultService={selectedService}
-      />
-
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onStartSimilar={() => {
-          setSelectedProject(null);
-          setIsContactOpen(true);
-        }}
       />
     </main>
   );

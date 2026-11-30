@@ -1,14 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { projectsData } from '../data/siteData';
-import type { ProjectItem } from '../types';
 
-interface WorkSectionProps {
-  onSelectProject?: (project: ProjectItem) => void;
-}
-
-export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => {
+export const WorkSection: React.FC = () => {
   return (
     <section id="portfolio" className="py-20 sm:py-28 bg-[#0B1F4D] text-white relative overflow-hidden bg-tech-grid-dark">
       {/* Background ambient lighting */}
@@ -24,9 +17,9 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
               PRODUCTION SHOWCASE
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-              Selected Work & <br className="hidden sm:inline" />
+              Selected{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFC107] via-[#FFD54F] to-amber-200">
-                Deployments.
+                Work.
               </span>
             </h2>
           </div>
@@ -35,13 +28,6 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed sm:text-right font-normal">
               High-performance web applications, digital portals, and connected business platforms.
             </p>
-            <Link
-              to="/portfolio"
-              className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#FFC107] hover:text-[#0B1F4D] text-xs font-bold text-[#FFD54F] transition-all duration-300 border border-white/15"
-            >
-              <span>View All Deployments</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-            </Link>
           </div>
         </div>
 
@@ -50,28 +36,22 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
           {projectsData.map((project) => (
             <div
               key={project.id}
-              onClick={() => onSelectProject && onSelectProject(project)}
-              className="glass-panel-navy rounded-2xl p-4 flex flex-col justify-between group cursor-pointer transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#FFC107]/80 hover:shadow-2xl hover:shadow-black/40"
+              className="glass-panel-navy rounded-2xl p-4 flex flex-col justify-between group transition-all duration-300 ease-out border border-white/10"
             >
               {/* Image Container matching wide screenshot aspect */}
               <div className="relative aspect-[21/10] w-full rounded-xl overflow-hidden bg-slate-950 mb-4 border border-white/10">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                  className="w-full h-full object-cover object-center"
                 />
 
                 {/* Subtle vignette */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-50" />
-
-                {/* Floating Hover Action */}
-                <div className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white group-hover:text-[#FFC107]">
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </div>
               </div>
 
               {/* Content */}
-              <div className="flex flex-col text-left px-1">
+              <div className="flex flex-col text-left px-1 flex-1">
                 {/* Pill Tag */}
                 <div className="mb-2">
                   <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold tracking-wider bg-[#2563EB]/40 text-[#FFD54F] border border-[#FFC107]/40">
@@ -79,17 +59,18 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-white group-hover:text-[#FFC107] transition-colors leading-snug mb-1">
+                <h3 className="text-base font-bold text-white leading-snug mb-2">
                   {project.title}
                 </h3>
 
-                <div className="flex items-center justify-between mt-3 pt-3 border-t border-white/10">
-                  <span className="text-[11px] font-medium text-slate-300">
+                <p className="text-xs text-slate-300 leading-relaxed font-normal mb-4">
+                  {project.description}
+                </p>
+
+                <div className="flex items-center justify-between mt-auto pt-3 border-t border-white/10">
+                  <span className="text-[11px] font-medium text-slate-400">
                     {project.category}
                   </span>
-                  <div className="w-6 h-6 rounded-full bg-white/10 group-hover:bg-[#FFC107] text-slate-300 group-hover:text-[#0B1F4D] flex items-center justify-center transition-all duration-200">
-                    <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                  </div>
                 </div>
               </div>
             </div>

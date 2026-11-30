@@ -136,16 +136,6 @@ export const Footer: React.FC = () => {
                   Creative Technology
                 </Link>
               </li>
-              <li>
-                <Link to="/services#video-creative" className="hover:text-[#FFC107] transition-colors">
-                  Video & Creative
-                </Link>
-              </li>
-              <li>
-                <Link to="/services#merchandise-branding" className="hover:text-[#FFC107] transition-colors">
-                  Merchandise & Branding
-                </Link>
-              </li>
             </ul>
           </div>
 

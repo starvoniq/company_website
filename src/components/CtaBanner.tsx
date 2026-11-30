@@ -30,15 +30,6 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({ onStartProject, onWatchVid
             
             {/* Left Content Area */}
             <div className="max-w-2xl">
-              
-              {/* Sharp Pill Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-[#FFC107] mb-5 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-[#FFC107] animate-pulse" />
-                <span className="text-[11px] font-mono font-bold tracking-widest uppercase">
-                  INITIATE ENGAGEMENT GET STARTED
-                </span>
-              </div>
-
               {/* High-Contrast Main Headline */}
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.15] mb-4">
                 Ready To Engineer Your{' '}
