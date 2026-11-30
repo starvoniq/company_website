@@ -272,7 +272,7 @@ export const testimonialsData: TestimonialItem[] = [
     id: 'alex-mumina',
     name: 'Alex Mumina',
     role: 'Full Stack Engineer',
-    image: '/images/alex-mumina.jpg',
+    image: '/images/alex-mumina.png',
     bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
     socials: {},
   },
