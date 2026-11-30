@@ -1,40 +1,12 @@
 import type { ServiceItem, ProjectItem, TeamMember, TestimonialItem, ProcessStep, StatItem, BlogPost } from '../types';
 
 export const statsData: StatItem[] = [
-  {
-    number: '50+',
-    label: 'Projects Completed',
-    iconName: 'ShieldCheck',
-  },
-  {
-    number: '25+',
-    label: 'Happy Clients',
-    iconName: 'Users',
-  },
-  {
-    number: '10+',
-    label: 'Industries Served',
-    iconName: 'Layers',
-  },
-  {
-    number: '10+',
-    label: 'Expert Team',
-    iconName: 'Briefcase',
-  },
-  {
-    number: '99%',
-    label: 'Client Satisfaction',
-    iconName: 'Star',
-  },
-    {
-      id: 'alex-mumina',
-      name: 'Alex Mumina',
-      role: 'Full Stack Engineer',
-      image: '/images/alex-mumina.png',
-      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
-      socials: {},
-    },
-  ];
+  { number: '50+', label: 'Projects Completed', iconName: 'ShieldCheck' },
+  { number: '25+', label: 'Happy Clients', iconName: 'Users' },
+  { number: '10+', label: 'Industries Served', iconName: 'Layers' },
+  { number: '10+', label: 'Expert Team', iconName: 'Briefcase' },
+  { number: '99%', label: 'Client Satisfaction', iconName: 'Star' },
+];
 
 export const servicesData: ServiceItem[] = [
   {
@@ -97,19 +69,36 @@ export const servicesData: ServiceItem[] = [
     features: ['Security Reviews & Threat Modeling', 'Infrastructure Hardening', 'Identity & Access Controls', 'Monitoring, Resilience & Recovery'],
     technologies: ['Cloud Security', 'Linux', 'IAM', 'Encryption', 'Monitoring', 'Incident Response'],
   },
-    {
-      id: 'alex-mumina',
-      name: 'Alex Mumina',
-      role: 'Full Stack Engineer',
-      image: '/images/alex-mumina.png',
-      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
-      socials: {},
-    },
-  ];
+  {
+    id: 'video-creative',
+    title: 'Video & Creative',
+    description: 'High-impact videos and creative content that tell your story perfectly.',
+    iconName: 'Film',
+    accentColor: 'from-violet-500/20 to-violet-500/5 text-violet-400 border-violet-500/20',
+    badge: 'Media',
+    features: ['Motion Graphics & VFX', 'Product Explainer Videos', 'Commercial Branding', 'Interactive Storytelling'],
+    technologies: ['After Effects', 'Premiere Pro', 'DaVinci Resolve', 'Audition'],
+  },
+  {
+    id: 'merchandise-branding',
+    title: 'Merchandise & Corporate Branding',
+    description: 'Custom corporate merchandise, premium apparel, promotional swag kits, and executive branded gifts.',
+    iconName: 'Shirt',
+    accentColor: 'from-amber-500/20 to-amber-500/5 text-amber-400 border-amber-500/20',
+    badge: 'Additional Service',
+    features: [
+      'Custom Corporate Apparel (Hoodies, Polos, Tees, Caps)',
+      'High-Precision Embroidery & Direct-to-Film (DTF) Printing',
+      'Event Swag Kits & Welcome Onboarding Packages',
+      'Branded Drinkware, Tech Accessories & Executive Gifting',
+    ],
+    technologies: ['Screen Printing', 'Precision Embroidery', 'DTF Printing', 'Laser Engraving', 'Sublimation', 'Vector Production'],
+  },
+];
 
 export const projectsData: ProjectItem[] = [
   {
-    id: 'hotflame-biogas',
+    id: 'hotflames-biogas',
     title: 'Hotflames Biogas',
     category: 'Clean Energy',
     tag: 'Clean Energy Platform',
@@ -144,46 +133,14 @@ export const projectsData: ProjectItem[] = [
     description: 'A POS, inventory, and cash flow platform for businesses to track sales, stock, and profits effortlessly.',
     link: '#',
   },
-    {
-      id: 'alex-mumina',
-      name: 'Alex Mumina',
-      role: 'Full Stack Engineer',
-      image: '/images/alex-mumina.png',
-      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
-      socials: {},
-    },
-  ];
+];
 
 export const whyChooseUsData = [
-  {
-    icon: 'Sparkles',
-    title: 'Innovative Solutions',
-    description: 'We use the latest technologies to build future-ready products.',
-  },
-  {
-    icon: 'ShieldCheck',
-    title: 'Quality & Reliability',
-    description: 'We deliver tested solutions designed to scale and last.',
-  },
-  {
-    icon: 'Headphones',
-    title: 'Client-Centered Approach',
-    description: 'We listen, understand and deliver exactly what you need.',
-  },
-  {
-    icon: 'TrendingUp',
-    title: 'Scalable & Future-Ready',
-    description: 'Our solutions grow with your business and adapt to change.',
-  },
-    {
-      id: 'alex-mumina',
-      name: 'Alex Mumina',
-      role: 'Full Stack Engineer',
-      image: '/images/alex-mumina.png',
-      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
-      socials: {},
-    },
-  ];
+  { icon: 'Sparkles', title: 'Innovative Solutions', description: 'We use the latest technologies to build future-ready products.' },
+  { icon: 'ShieldCheck', title: 'Quality & Reliability', description: 'We deliver tested solutions designed to scale and last.' },
+  { icon: 'Headphones', title: 'Client-Centered Approach', description: 'We listen, understand and deliver exactly what you need.' },
+  { icon: 'TrendingUp', title: 'Scalable & Future-Ready', description: 'Our solutions grow with your business and adapt to change.' },
+];
 
 export const processSteps: ProcessStep[] = [
   { step: '01', title: 'Discovery', description: 'We understand your ideas, goals and challenges.' },
@@ -193,126 +150,34 @@ export const processSteps: ProcessStep[] = [
   { step: '05', title: 'Testing', description: 'We test rigorously to ensure quality.' },
   { step: '06', title: 'Deployment', description: 'We deploy seamlessly and make it live.' },
   { step: '07', title: 'Support', description: 'We provide ongoing support and maintenance.' },
-    {
-      id: 'alex-mumina',
-      name: 'Alex Mumina',
-      role: 'Full Stack Engineer',
-      image: '/images/alex-mumina.png',
-      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
-      socials: {},
-    },
-  ];
+];
 
 export const teamData: TeamMember[] = [
   // CEO
-  {
-    id: 'faith-mutua',
-    name: 'Faith Mutua',
-    role: 'CEO',
-    image: '/images/faith-mutua.jpg',
-    bio: 'Visionary tech leader with over 8 years steering high-impact digital ventures and engineering ecosystems across Africa.',
-    socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', github: 'https://github.com' },
-  },
+  { id: 'faith-mutua', name: 'Faith Mutua', role: 'CEO', image: '/images/faith-mutua.jpg', bio: 'Visionary tech leader with over 8 years steering high-impact digital ventures and engineering ecosystems across Africa.', socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', github: 'https://github.com' } },
   // COO
-  {
-    id: 'matthias-kieti',
-    name: 'Matthias Kieti',
-    role: 'Chief Operating Officer',
-    image: '/images/matthias-kieti.png',
-    bio: 'Operational strategist orchestrating product delivery, business expansion, and cross-functional technology initiatives.',
-    socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', github: 'https://github.com' },
-  },
-  // Chief Finance Officer
-  {
-    id: 'morris-karema',
-    name: 'Morris Karema',
-    role: 'Chief Finance Officer',
-    image: '/images/morris-karema.jpg',
-    bio: 'Dynamic leader focused on strategic growth, corporate partnerships, and scaling organizational capabilities.',
-    socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com' },
-  },
-  // Chief Technology Officer
-  {
-    id: 'ronald-m-mwau',
-    name: 'Ronald M. Mwau',
-    role: 'Chief Technology Officer',
-    image: '/images/ronald-m-mwau.jpg',
-    bio: 'Full-stack systems architect leading distributed infrastructure, cloud platforms, and engineering best practices.',
-    socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', github: 'https://github.com' },
-  },
-  // Chief Product Officer
-  {
-    id: 'joseph-seko',
-    name: 'Joseph Seko',
-    role: 'Chief Product Officer',
-    image: '/images/joseph-seko.jpg',
-    bio: 'Product visionary driving innovation, user experience, and the strategic direction of our digital solutions.',
-    socials: {
-      linkedin: 'https://linkedin.com',
-      twitter: 'https://twitter.com',
-      github: 'https://github.com',
-    },
-  },
+  { id: 'matthias-kieti', name: 'Matthias Kieti', role: 'Chief Operating Officer', image: '/images/matthias-kieti.png', bio: 'Operational strategist orchestrating product delivery, business expansion, and cross-functional technology initiatives.', socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', github: 'https://github.com' } },
+  // CFO
+  { id: 'morris-karema', name: 'Morris Karema', role: 'Chief Finance Officer', image: '/images/morris-karema.jpg', bio: 'Dynamic leader focused on strategic growth, corporate partnerships, and scaling organizational capabilities.', socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com' } },
+  // CTO
+  { id: 'ronald-m-mwau', name: 'Ronald M. Mwau', role: 'Chief Technology Officer', image: '/images/ronald-m-mwau.jpg', bio: 'Full-stack systems architect leading distributed infrastructure, cloud platforms, and engineering best practices.', socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', github: 'https://github.com' } },
+  // CPO
+  { id: 'joseph-seko', name: 'Joseph Seko', role: 'Chief Product Officer', image: '/images/joseph-seko.jpg', bio: 'Product visionary driving innovation, user experience, and the strategic direction of our digital solutions.', socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', github: 'https://github.com' } },
   // Cybersecurity
-  {
-    id: 'james-mukuvi',
-    name: 'James Mukuvi',
-    role: 'Cybersecurity',
-    image: '/images/james-mukuvi.jpg',
-    bio: 'Security researcher specializing in threat modeling, infrastructure hardening, compliance, and penetration testing.',
-    socials: {
-      linkedin: 'https://linkedin.com',
-      twitter: 'https://twitter.com',
-      email: 'james@starvoniq.com',
-    },
-  },
-  // AI Research Engineer
-  {
-    id: 'justin-maingi',
-    name: 'Justin Maingi',
-    role: 'AI Research Engineer',
-    image: '/images/justin-maingi.jpg',
-    bio: 'Expert software engineer driving technical architecture, innovative solutions, and leading agile development teams.',
-    socials: {
-      linkedin: 'https://linkedin.com',
-      github: 'https://github.com',
-    },
-  },
-    {
-      id: 'alex-mumina',
-      name: 'Alex Mumina',
-      role: 'Full Stack Engineer',
-      image: '/images/alex-mumina.png',
-      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
-      socials: {},
-    },
-  ];
-
-
+  { id: 'james-mukuvi', name: 'James Mukuvi', role: 'Cybersecurity', image: '/images/james-mukuvi.jpg', bio: 'Security researcher specializing in threat modeling, infrastructure hardening, compliance, and penetration testing.', socials: { linkedin: 'https://linkedin.com', twitter: 'https://twitter.com', email: 'james@starvoniq.com' } },
+  // Tech Lead (AI Research Engineer)
+  { id: 'justin-maingi', name: 'Justin Maingi', role: 'AI Research Engineer', image: '/images/justin-maingi.jpg', bio: 'Expert software engineer driving technical architecture, innovative solutions, and leading agile development teams.', socials: { linkedin: 'https://linkedin.com', github: 'https://github.com' } },
+  // New Expert - Alex Mumina
+  { id: 'alex-mumina', name: 'Alex Mumina', role: 'Full Stack Engineer', image: '/images/alex-mumina.png', bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.', socials: {} },
+];
 
 export const testimonialsData: TestimonialItem[] = [
   { id: 'mary-wanjiku', author: 'Mary Wanjiku', title: 'CEO', company: 'GreenFarm Solutions', quote: 'StarVoniq transformed our ideas into a powerful platform. Their professionalism, creativity and attention to detail are unmatched.', rating: 5 },
-  { id: 'john-maina', author: 'John Maina', title: 'Founder', company: 'BuildFast Ltd', quote: 'The team is extremely reliable and their solutions have helped us automate and scale our operations efficiently.', rating: 5 },
+  { id: 'john-maina', author: 'John Maina', title: 'Founder', company: 'BuildFast Ltd', quote: 'The team is extremely reliable and our solutions have helped us automate and scale our operations efficiently.', rating: 5 },
   { id: 'sarah-njeri', author: 'Sarah Njeri', title: 'Marketing Director', company: 'Qare Brands', quote: 'From design to deployment, the experience was smooth and the results exceeded our expectations.', rating: 5 },
-    {
-      id: 'alex-mumina',
-      name: 'Alex Mumina',
-      role: 'Full Stack Engineer',
-      image: '/images/alex-mumina.png',
-      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
-      socials: {},
-    },
-  ];
+];
 
-export const blogPostsData: BlogPost[] = [    {
-      id: 'alex-mumina',
-      name: 'Alex Mumina',
-      role: 'Full Stack Engineer',
-      image: '/images/alex-mumina.png',
-      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
-      socials: {},
-    },
-  ];
+export const blogPostsData: BlogPost[] = [];
 
 export const faqsData = [
   { q: 'How long does a typical software or web development project take?', a: 'Timelines vary depending on complexity: standard web applications typically launch within 3 to 6 weeks, while large-scale enterprise systems or custom AI/IoT platforms take 8 to 16 weeks with agile sprint deliveries.' },
@@ -321,12 +186,4 @@ export const faqsData = [
   { q: 'Do you build IoT and embedded systems?', a: 'Yes. We can bring together sensors, embedded devices, connectivity, cloud or web platforms, and data workflows for monitoring, automation, and control. The design depends on the real-world problem and the environment where the system will operate.' },
   { q: 'Do you help make technology systems more secure and resilient?', a: 'Yes. Security and resilience can be considered throughout a project, including architecture reviews, threat modeling, infrastructure hardening, access controls, monitoring, and recovery planning.' },
   { q: 'What is your project onboarding process?', a: 'We begin with a thorough discovery consultation to understand your business objectives, followed by technical architecture planning, interactive wireframing, sprint development, rigorous testing, and seamless deployment.' },
-    {
-      id: 'alex-mumina',
-      name: 'Alex Mumina',
-      role: 'Full Stack Engineer',
-      image: '/images/alex-mumina.png',
-      bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.',
-      socials: {},
-    },
-  ];
+];
