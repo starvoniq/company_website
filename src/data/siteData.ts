@@ -168,7 +168,7 @@ export const teamData: TeamMember[] = [
   // Tech Lead (AI Research Engineer)
   { id: 'justin-maingi', name: 'Justin Maingi', role: 'AI Research Engineer', image: '/images/justin-maingi.jpg', bio: 'Expert software engineer driving technical architecture, innovative solutions, and leading agile development teams.', socials: { linkedin: 'https://linkedin.com', github: 'https://github.com' } },
   // New Expert - Alex Mumina
-  { id: 'alex-mumina', name: 'Alex Mumina', role: 'Full Stack Engineer', image: '/images/alex-mumina.png', bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.', socials: {} },
+  { id: 'alex-mumina', name: 'Alex Mumina', role: 'Full Stack Engineer', image: '/images/alex-mumina.jpg', bio: 'Full Stack Engineer with extensive experience building end‑to‑end web applications.', socials: {} },
 ];
 
 export const testimonialsData: TestimonialItem[] = [
