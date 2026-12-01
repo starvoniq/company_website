@@ -32,18 +32,18 @@ Official web application for **StarVoniq** (*Building Connected Technology*). St
 ### Installation & Local Development
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 ### Available Scripts
 
 | Command | Description |
 | :--- | :--- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Type-check with `tsc -b` and create the production bundle in `dist/` |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run `oxlint` across the codebase |
+| `pnpm dev` | Start the Vite development server |
+| `pnpm build` | Type-check with `tsc -b` and create the production bundle in `dist/` |
+| `pnpm preview` | Preview the production build locally |
+| `pnpm lint` | Run `oxlint` across the codebase |
 
 ## Project Structure
 
@@ -69,4 +69,4 @@ Most website content—including services, portfolio deployments (`projectsData`
 
 ## Deployment
 
-The project builds to static files in `dist/` via `npm run build`. `vercel.json` includes a catch-all rewrite to `/index.html` so React Router paths work directly on page reload.
+The project builds to static files in `dist/` via `pnpm build`. `vercel.json` includes a catch-all rewrite to `/index.html` so React Router paths work directly on page reload.
