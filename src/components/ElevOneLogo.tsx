@@ -1,2 +1,2 @@
 export { StarVoniqLogo as ElevOneLogo, StarVoniqLogo } from './StarVoniqLogo';
-export { default } from './StarVoniqLogo';
+// export { 2default } from './StarVoniqLogo';
