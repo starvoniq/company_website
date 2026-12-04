@@ -1,84 +1,101 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { projectsData } from '../data/siteData';
 
-export const WorkSection: React.FC = () => {
-  return (
-    <section id="portfolio" className="py-20 sm:py-28 bg-[#0B1F4D] text-white relative overflow-hidden bg-tech-grid-dark">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-[#2563EB]/25 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-[#FFC107]/12 rounded-full blur-[150px] pointer-events-none" />
+const [featuredProject] = projectsData;
+const supportingProjects = projectsData.slice(1);
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section heading */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
-          <div>
-            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#FFC107] mb-3 block">
-              PRODUCTION SHOWCASE
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-              Selected{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFC107] via-[#FFD54F] to-amber-200">
-                Work.
-              </span>
-            </h2>
-          </div>
-
-          <div className="flex flex-col sm:items-end gap-3 sm:max-w-sm">
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed sm:text-right font-normal">
-              High-performance web applications, digital portals, and connected business platforms.
-            </p>
-          </div>
+export const WorkSection: React.FC = () => (
+  <section id="portfolio" className="scroll-mt-24 bg-brand-crimson py-16 text-white sm:py-20">
+    <div className="page-container">
+      <div className="mb-10 flex flex-col gap-6 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span className="section-eyebrow font-mono text-brand-obsidian">
+            SELECTED PROJECTS
+          </span>
+          <h2 className="font-heading text-5xl font-bold leading-none tracking-tight text-white sm:text-6xl lg:text-7xl">
+            Selected <span className="text-brand-obsidian">Work.</span>
+          </h2>
         </div>
+        <p className="max-w-sm text-sm leading-relaxed sm:text-right">
+          Real platforms, products, and connected systems built for everyday use.
+        </p>
+      </div>
 
-        {/* Responsive grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-          {projectsData.map((project) => (
-            <div
-              key={project.id}
-              className="glass-panel-navy rounded-2xl p-4 flex flex-col justify-between group transition-all duration-300 ease-out border border-white/10"
-            >
-              {/* Image Container matching wide screenshot aspect */}
-              <div className="relative aspect-[21/10] w-full rounded-xl overflow-hidden bg-slate-950 mb-4 border border-white/10">
+      {featuredProject && (
+        <article className="grid grid-cols-1 border border-white/50 bg-white text-brand-obsidian lg:grid-cols-12">
+          <div className="relative aspect-21/10 overflow-hidden bg-brand-obsidian lg:col-span-7">
+            <img
+              src={featuredProject.image}
+              alt={featuredProject.title}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <span className="absolute left-4 top-4 bg-brand-obsidian px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-white">
+              Featured project
+            </span>
+          </div>
+
+          <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-5 lg:p-10">
+            <div>
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-brand-obsidian">
+                {featuredProject.category}
+              </span>
+              <h3 className="mt-4 font-heading text-3xl font-bold leading-tight sm:text-4xl">
+                {featuredProject.title}
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+                {featuredProject.description}
+              </p>
+            </div>
+            <div className="mt-8 flex items-center justify-between border-t border-slate-200 pt-4">
+              <span className="text-xs font-semibold text-slate-600">
+                {featuredProject.tag}
+              </span>
+              <Link
+                to="/portfolio"
+                aria-label={`View ${featuredProject.title} and other projects`}
+                className="inline-flex items-center gap-2 text-sm font-bold text-brand-obsidian underline decoration-brand-crimson decoration-2 underline-offset-4 hover:decoration-brand-obsidian"
+              >
+                Browse case studies
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </article>
+      )}
+
+      {supportingProjects.length > 0 && (
+        <div className="mt-1 grid grid-cols-1 gap-px bg-brand-obsidian/30 sm:grid-cols-2 lg:grid-cols-3">
+          {supportingProjects.map((project) => (
+            <article key={project.id} className="bg-white p-4 text-brand-obsidian sm:p-5">
+              <div className="mb-5 aspect-video overflow-hidden bg-slate-100">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover object-center"
+                  className="h-full w-full object-cover"
                 />
-
-                {/* Subtle vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-50" />
               </div>
-
-              {/* Content */}
-              <div className="flex flex-col text-left px-1 flex-1">
-                {/* Pill Tag */}
-                <div className="mb-2">
-                  <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold tracking-wider bg-[#2563EB]/40 text-[#FFD54F] border border-[#FFC107]/40">
-                    {project.tag}
-                  </span>
-                </div>
-
-                <h3 className="text-base font-bold text-white leading-snug mb-2">
-                  {project.title}
-                </h3>
-
-                <p className="text-xs text-slate-300 leading-relaxed font-normal mb-4">
-                  {project.description}
-                </p>
-
-                <div className="flex items-center justify-between mt-auto pt-3 border-t border-white/10">
-                  <span className="text-[11px] font-medium text-slate-400">
-                    {project.category}
-                  </span>
-                </div>
-              </div>
-            </div>
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-obsidian">
+                {project.category}
+              </span>
+              <h3 className="mt-2 font-heading text-lg font-bold leading-snug sm:text-xl">
+                {project.title}
+              </h3>
+            </article>
           ))}
         </div>
+      )}
 
+      <div className="mt-8 flex justify-end">
+        <Link
+          to="/portfolio"
+          className="inline-flex items-center gap-2 text-sm font-bold text-white transition-colors hover:text-brand-obsidian"
+        >
+          Explore all work
+          <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+        </Link>
       </div>
-    </section>
-  );
-};
-
+    </div>
+  </section>
+);

@@ -5,7 +5,7 @@ import { WorkSection } from '../components/WorkSection';
 import { WhyChooseUs } from '../components/WhyChooseUs';
 import { ProcessSection } from '../components/ProcessSection';
 import { TeamSection } from '../components/TeamSection';
-import { TestimonialsSection } from '../components/TestimonialsSection';
+// import { TestimonialsSection } from '../components/TestimonialsSection';
 import { CtaBanner } from '../components/CtaBanner';
 import { ContactModal } from '../components/ContactModal';
 
@@ -51,20 +51,22 @@ export const HomePage: React.FC = () => {
       <TeamSection />
 
       {/* 8. Client Testimonials ("What Our Clients Say") */}
-      <TestimonialsSection />
+      {/* <TestimonialsSection /> */}
 
       {/* 9. Full-width Call to Action ("Let's Build The Future Together.") */}
       <CtaBanner
         onStartProject={() => handleStartProject('software-dev')}
-        onWatchVideo={handleViewWork}
+        onExploreWork={handleViewWork}
       />
 
       {/* Interactive Modals */}
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-        defaultService={selectedService}
-      />
+      {isContactOpen && (
+        <ContactModal
+          isOpen
+          onClose={() => setIsContactOpen(false)}
+          defaultService={selectedService}
+        />
+      )}
     </main>
   );
 };

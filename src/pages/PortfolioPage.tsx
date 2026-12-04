@@ -17,36 +17,38 @@ export const PortfolioPage: React.FC = () => {
     : projectsData.filter((p) => p.category === activeCategory);
 
   return (
-    <div className="pt-32 pb-24 text-left bg-white min-h-screen bg-tech-grid">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Page Header */}
-        <div className="max-w-3xl mb-12">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#2563EB] block mb-3">
+    <div className="min-h-screen bg-brand-crimson pb-24 pt-16 text-left" text-white>
+      <header className="bg-brand-crimson text-white">
+        <div className="page-container py-14 sm:py-20">
+          <span className="mb-3 block font-mono text-[11px] font-bold uppercase tracking-[0.2em] ">
             VERIFIED DEPLOYMENTS
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#0B1F4D] tracking-tight leading-[1.08] mb-4">
-            Production Case Studies.
+          <h1 className="mb-4 font-heading text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            Production <span className="text-brand-gold">Case Studies.</span>
           </h1>
-          <p className="text-slate-600 text-base leading-relaxed font-normal">
-            A selection of live platforms, web infrastructure, and digital systems built for educational institutions, enterprises, and modern commerce.
+          <p className="max-w-3xl text-sm leading-relaxedsm:text-base">
+            Live platforms and digital systems built for commerce, clean energy, and everyday operations.
           </p>
         </div>
+      </header>
 
+      <div className="page-container py-10 sm:py-14">
         {/* Filter Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10">
-          <span className="flex items-center gap-1.5 text-xs text-slate-500 mr-2">
+          <span className="flex items-center gap-1.5 text-xs mr-2">
             <Filter className="w-3.5 h-3.5" />
             Filter:
           </span>
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
               onClick={() => setActiveCategory(cat)}
+              aria-pressed={activeCategory === cat}
               className={`px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer whitespace-nowrap ${
                 activeCategory === cat
-                  ? 'bg-[#2563EB] text-white shadow-md shadow-blue-500/25'
-                  : 'bg-[#F8FAFC] text-slate-600 hover:text-[#0B1F4D] hover:bg-slate-100 border border-[#E5E7EB]'
+                  ? 'bg-brand-crimson text-brand-obsidian'
+                  : 'border border-slate-300 bg-white text-slate-600 hover:border-brand-crimson hover:text-brand-obsidian'
               }`}
             >
               {cat}
@@ -57,29 +59,28 @@ export const PortfolioPage: React.FC = () => {
         {/* Grid of Projects */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredProjects.map((project) => (
-            <div
+            <article
               key={project.id}
-              onClick={() => setSelectedProject(project)}
-              className="group p-5 rounded-3xl bg-[#F8FAFC] border border-[#E5E7EB] hover:border-[#2563EB]/40 transition-all duration-300 flex flex-col justify-between cursor-pointer shadow-sm hover:shadow-xl"
+              className="group flex flex-col justify-between border border-brand-border bg-white p-5 transition-colors hover:border-brand-crimson"
             >
-              <div className="relative aspect-[21/10] w-full rounded-2xl overflow-hidden bg-slate-950 mb-5 border border-[#E5E7EB]">
+              <div className="relative mb-5 aspect-21/10 w-full overflow-hidden bg-slate-100">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="px-3 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-[#2563EB] border border-blue-200">
+                  <span className="border border-brand-crimson/40 bg-brand-crimson/10 px-3 py-0.5 text-[11px] font-semibold text-brand-obsidian">
                     {project.tag}
                   </span>
                   <span className="text-xs font-semibold text-slate-500">
                     {project.category}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold text-[#0B1F4D] mb-2 group-hover:text-[#2563EB] transition-colors">
+                <h3 className="mb-2 font-heading text-xl font-bold text-brand-obsidian transition-colors group-hover:text-brand-crimson">
                   {project.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
@@ -87,13 +88,18 @@ export const PortfolioPage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between pt-4 border-t border-[#E5E7EB] text-xs font-semibold text-slate-600 group-hover:text-[#0B1F4D]">
-                <span>View Project</span>
-                <span className="w-7 h-7 rounded-full bg-blue-50 group-hover:bg-[#2563EB] text-[#2563EB] group-hover:text-white flex items-center justify-center transition-colors">
+              <button
+                type="button"
+                onClick={() => setSelectedProject(project)}
+                aria-label={`View ${project.title} case study`}
+                className="flex items-center justify-between border-t border-brand-border pt-4 text-left text-xs font-semibold text-slate-600"
+              >
+                <span>View case study</span>
+                <span className="flex h-7 w-7 items-center justify-center bg-brand-crimson text-brand-obsidian transition-colors group-hover:bg-brand-obsidian group-hover:text-white">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
-              </div>
-            </div>
+              </button>
+            </article>
           ))}
         </div>
 
