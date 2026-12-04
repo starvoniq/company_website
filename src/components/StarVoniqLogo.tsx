@@ -40,8 +40,8 @@ export const StarVoniqLogo: React.FC<LogoProps> = ({
       <div
         className={`relative ${iconSizes[size]} shrink-0 rounded-xl overflow-hidden border ${
           isDark
-            ? 'border-white/10 bg-[#0B1F4D] shadow-lg shadow-black/20 group-hover:border-[#FFC107]/40'
-            : 'border-[#E5E7EB] bg-[#0B1F4D] shadow-md shadow-blue-900/10 group-hover:border-[#2563EB]/40'
+            ? 'border-white/20 bg-brand-navy group-hover:border-brand-gold'
+            : 'border-slate-200 bg-brand-navy group-hover:border-brand-blue'
         } transition-transform duration-300 group-hover:scale-105`}
       >
         <img
@@ -49,21 +49,19 @@ export const StarVoniqLogo: React.FC<LogoProps> = ({
           alt="StarVoniq Logo Mark"
           className="w-full h-full object-cover"
         />
-        {/* Subtle glow highlight */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-[#2563EB]/20 to-[#FFC107]/20 pointer-events-none" />
       </div>
 
       {showText && (
         <div className="flex flex-col text-left">
           <div className={`font-extrabold tracking-tight font-sans leading-none flex items-center ${titleSizes[size]}`}>
-            <span className={`${isDark ? 'text-white group-hover:text-slate-100' : 'text-[#0B1F4D] group-hover:text-[#2563EB]'} transition-colors`}>
+            <span className={`${isDark ? 'text-white group-hover:text-slate-100' : 'text-brand-navy group-hover:text-brand-blue'} transition-colors`}>
               Star
             </span>
-            <span className="bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#F4B400] bg-clip-text text-transparent">
+            <span className="text-brand-blue">
               Voniq
             </span>
           </div>
-          <span className={`font-bold uppercase ${isDark ? 'text-slate-400 group-hover:text-[#FFD54F]' : 'text-[#1E293B]/70 group-hover:text-[#2563EB]'} mt-1 leading-none ${subSizes[size]} transition-colors`}>
+          <span className={`font-bold uppercase ${isDark ? 'text-slate-400 group-hover:text-brand-gold' : 'text-brand-ink/70 group-hover:text-brand-blue'} mt-1 leading-none ${subSizes[size]} transition-colors`}>
             Building Connected Technology
           </span>
         </div>

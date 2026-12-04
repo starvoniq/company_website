@@ -3,23 +3,23 @@ import { teamData } from '../data/siteData';
 
 export const TeamSection: React.FC = () => {
   return (
-    <section id="team" className="py-20 sm:py-28 bg-white text-[#1E293B] relative overflow-hidden">
+    <section id="team" className="section-shell scroll-mt-24 overflow-hidden border-t-0 bg-brand-gold">
       {/* Decorative dot matrix on right */}
       <div className="absolute top-1/3 right-6 hidden xl:grid grid-cols-6 gap-2 opacity-20 pointer-events-none">
         {Array.from({ length: 24 }).map((_, i) => (
-          <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />
+          <div key={i} className="w-1.5 h-1.5 rounded-full bg-brand-blue" />
         ))}
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="section-container z-10">
         
         {/* Header row */}
         <div className="mb-12 sm:mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-2 block">
+          <span className="section-eyebrow">
             OUR TEAM
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B1F4D] leading-tight">
-            The Experts Behind <span className="text-[#2563EB]">StarVoniq.</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-navy leading-tight">
+            The Experts Behind <span className="text-brand-blue">StarVoniq.</span>
           </h2>
         </div>
 
@@ -31,7 +31,7 @@ export const TeamSection: React.FC = () => {
               className="flex flex-col group text-left"
             >
               {/* Photo Frame with subtle rounded corners */}
-              <div className="relative aspect-square w-full rounded-lg overflow-hidden bg-slate-100 mb-4 border border-[#E5E7EB] group-hover:border-[#2563EB]/40 transition-all duration-300 shadow-sm group-hover:shadow-md">
+              <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100 transition-colors group-hover:border-brand-blue">
                 <img
                   src={member.image}
                   alt={member.name}
@@ -40,10 +40,10 @@ export const TeamSection: React.FC = () => {
               </div>
 
               {/* Name & Role */}
-              <h3 className="text-sm font-bold text-[#0B1F4D] leading-snug group-hover:text-[#2563EB] transition-colors">
+              <h3 className="text-sm font-bold text-brand-navy leading-snug group-hover:text-brand-blue transition-colors">
                 {member.name}
               </h3>
-              <p className="text-[11px] font-semibold text-[#2563EB] mb-3">
+              <p className="text-[11px] font-semibold text-white mb-3">
                 {member.role}
               </p>
             </div>

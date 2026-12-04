@@ -1,98 +1,46 @@
 import React from 'react';
-import { ArrowRight, Play, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 interface CtaBannerProps {
   onStartProject?: () => void;
-  onWatchVideo?: () => void;
+  onExploreWork?: () => void;
 }
 
-export const CtaBanner: React.FC<CtaBannerProps> = ({ onStartProject, onWatchVideo }) => {
-  return (
-    <section className="py-14 sm:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Cosmic Starfield Banner Card */}
-        <div className="relative rounded-3xl overflow-hidden bg-[#060d24] border border-blue-500/25 shadow-2xl shadow-blue-950/30 p-8 sm:p-12 lg:p-14 group">
-          
-          {/* Starfield Image Background - Clearly Visible with Gentle Blur */}
-          <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-            <img 
-              src="/images/stars.jpg" 
-              alt="StarVoniq Constellation"
-              className="w-full h-full object-cover object-center opacity-85 blur-[3px] scale-105"
-            />
-            {/* Soft translucent left gradient for 100% readable text while keeping stars vividly visible */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#071330]/80 via-[#071330]/45 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#071330]/60 via-transparent to-[#071330]/30" />
-          </div>
+export const CtaBanner: React.FC<CtaBannerProps> = ({ onStartProject, onExploreWork }) => (
+  <section className="bg-brand-obsidian py-16 text-white sm:py-20">
+    <div className="page-container">
+      <div className="grid grid-cols-1 items-end gap-8 border-y border-brand-gold/50 py-10 sm:py-14 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-8">
+          <span className="section-eyebrow font-mono text-brand-gold">
+            READY WHEN YOU ARE
+          </span>
+          <h2 className="font-heading text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Make the next move <span className="text-brand-gold">count.</span>
+          </h2>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            Tell us what you need to change. We’ll shape a practical path from the first conversation to a working solution.
+          </p>
+        </div>
 
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10 text-left">
-            
-            {/* Left Content Area */}
-            <div className="max-w-2xl">
-              {/* High-Contrast Main Headline */}
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.15] mb-4">
-                Ready To Engineer Your{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFC107] via-[#FFE082] to-amber-200">
-                  Connected Future?
-                </span>
-              </h2>
-
-              {/* Crystal Clear Subtitle */}
-              <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed mb-6">
-                From IoT hardware sensors and cloud telemetry to enterprise software platforms and AI models, we turn complex technical challenges into production-ready reality.
-              </p>
-
-              {/* Trust & Clarity Badges */}
-              <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-300">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#FFC107]" />
-                  <span>Rapid Architecture Scoping</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#FFC107]" />
-                  <span>Production-Grade Reliability</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#FFC107]" />
-                  <span>Direct Technical Lead Access</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0">
-              
-              {/* Primary Action Button */}
-              <button
-                type="button"
-                onClick={onStartProject}
-                className="group btn-shimmer inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#FFC107] hover:bg-[#F4B400] text-[#0B1F4D] font-extrabold text-xs tracking-wider uppercase transition-all duration-200 shadow-xl shadow-amber-500/20 hover:shadow-amber-500/35 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
-              >
-                <span>Start a Project</span>
-                <span className="w-5 h-5 rounded-full bg-[#0B1F4D]/15 flex items-center justify-center transition-transform group-hover:translate-x-1">
-                  <ArrowRight className="w-3.5 h-3.5 text-[#0B1F4D]" />
-                </span>
-              </button>
-
-              {/* Secondary Clearly Labeled Action Button */}
-              <button
-                type="button"
-                onClick={onWatchVideo}
-                className="group inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-white/10 hover:bg-white/15 text-white font-bold text-xs tracking-wider uppercase transition-all duration-200 border border-white/20 hover:border-white/40 backdrop-blur-md hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-              >
-                <Play className="w-3.5 h-3.5 fill-current text-[#FFC107] transition-transform group-hover:scale-110" />
-                <span>Explore Portfolio</span>
-              </button>
-
-            </div>
-
-          </div>
-
+        <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col">
+          <button
+            type="button"
+            onClick={onStartProject}
+            className="brand-button w-full justify-between px-6 py-4"
+          >
+            Start a project
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={onExploreWork}
+            className="inline-flex w-full items-center justify-between border border-white/40 px-6 py-4 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-brand-gold hover:text-brand-gold"
+          >
+            Explore selected work
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          </button>
         </div>
       </div>
-    </section>
-  );
-};
-
-
+    </div>
+  </section>
+);

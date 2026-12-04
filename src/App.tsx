@@ -35,12 +35,12 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-white text-[#1E293B] flex flex-col font-sans selection:bg-[#2563EB] selection:text-white relative">
+      <div className="relative flex min-h-screen flex-col bg-brand-gold font-sans text-brand-ink selection:bg-brand-cyan selection:text-brand-navy">
         <StarCursorTrail />
         <ScrollToTop />
         <Navbar onOpenContactModal={() => setIsContactModalOpen(true)} />
         
-        <div className="flex-grow">
+        <div className="grow">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/services" element={<ServicesPage />} />

@@ -6,8 +6,8 @@ import { YouTubeIcon, LinkedInIcon, TwitterXIcon, InstagramIcon } from './Social
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#0B1F4D] text-slate-300 text-xs border-t border-white/10 pt-16 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="border-t border-white/10 bg-brand-navy pb-12 pt-16 text-xs text-slate-300">
+      <div className="page-container">
         
         {/* Main Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10 text-left">
@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FF0000] hover:border-[#FF0000] hover:text-white border border-white/15 flex items-center justify-center text-slate-300 transition-all duration-200"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-red-600 hover:border-red-600 hover:text-white border border-white/15 flex items-center justify-center text-slate-300 transition-all duration-200"
               >
                 <YouTubeIcon className="w-3.5 h-3.5" />
               </a>
@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white border border-white/15 flex items-center justify-center text-slate-300 transition-all duration-200"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-blue-700 hover:border-blue-700 hover:text-white border border-white/15 flex items-center justify-center text-slate-300 transition-all duration-200"
               >
                 <LinkedInIcon className="w-3.5 h-3.5" />
               </a>
@@ -54,7 +54,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:text-white border border-white/15 flex items-center justify-center text-slate-300 transition-all duration-200"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-300 transition-colors hover:border-pink-600 hover:bg-pink-600 hover:text-white"
               >
                 <InstagramIcon className="w-3.5 h-3.5" />
               </a>
@@ -68,32 +68,32 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <Link to="/" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/" className="hover:text-brand-gold transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/about" className="hover:text-brand-gold transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/services" className="hover:text-brand-gold transition-colors">
                   Services
                 </Link>
               </li>
               <li>
-                <Link to="/portfolio" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/portfolio" className="hover:text-brand-gold transition-colors">
                   Portfolio
                 </Link>
               </li>
               <li>
-                <Link to="/blog" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/blog" className="hover:text-brand-gold transition-colors">
                   Blog
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/contact" className="hover:text-brand-gold transition-colors">
                   Contact
                 </Link>
               </li>
@@ -107,32 +107,32 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <Link to="/services#web-dev" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/services#web-dev" className="hover:text-brand-gold transition-colors">
                   Web Development
                 </Link>
               </li>
               <li>
-                <Link to="/services#software-dev" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/services#software-dev" className="hover:text-brand-gold transition-colors">
                   Software Development
                 </Link>
               </li>
               <li>
-                <Link to="/services#iot-solutions" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/services#iot-solutions" className="hover:text-brand-gold transition-colors">
                   IoT & Embedded Systems
                 </Link>
               </li>
               <li>
-                <Link to="/services#ai-ml" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/services#ai-ml" className="hover:text-brand-gold transition-colors">
                   AI & Data Systems
                 </Link>
               </li>
               <li>
-                <Link to="/services#security-systems" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/services#security-systems" className="hover:text-brand-gold transition-colors">
                   Security & Systems
                 </Link>
               </li>
               <li>
-                <Link to="/services#design-3d" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/services#design-3d" className="hover:text-brand-gold transition-colors">
                   Creative Technology
                 </Link>
               </li>
@@ -146,32 +146,32 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <Link to="/portfolio" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/portfolio" className="hover:text-brand-gold transition-colors">
                   Case Studies
                 </Link>
               </li>
               <li>
-                <Link to="/services#process" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/services#process" className="hover:text-brand-gold transition-colors">
                   Our Process
                 </Link>
               </li>
               <li>
-                <Link to="/contact#faqs" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/contact#faqs" className="hover:text-brand-gold transition-colors">
                   FAQs
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#FFC107] transition-colors">
+                <Link to="/about" className="hover:text-brand-gold transition-colors">
                   Careers
                 </Link>
               </li>
               <li>
-                <Link to="/privacy-policy" className="hover:text-[#FFD54F] transition-colors">
+                <Link to="/privacy-policy" className="hover:text-brand-gold transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-[#FFD54F] transition-colors">
+                <a href="#" className="hover:text-brand-gold transition-colors">
                   Terms & Conditions
                 </a>
               </li>
@@ -185,19 +185,19 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-slate-300">
-                <Phone className="w-3.5 h-3.5 text-[#FFC107] shrink-0" />
-                <a href="tel:+254719688799" className="hover:text-[#FFC107] transition-colors">
+                <Phone className="w-3.5 h-3.5 text-brand-gold shrink-0" />
+                <a href="tel:+254719688799" className="hover:text-brand-gold transition-colors">
                   +254719688799
                 </a>
               </li>
               <li className="flex items-center gap-2 text-slate-300">
-                <Mail className="w-3.5 h-3.5 text-[#FFC107] shrink-0" />
-                <a href="mailto:starvoniq@gmail.com" className="hover:text-[#FFC107] transition-colors truncate">
+                <Mail className="w-3.5 h-3.5 text-brand-gold shrink-0" />
+                <a href="mailto:starvoniq@gmail.com" className="hover:text-brand-gold transition-colors truncate">
                   starvoniq@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-2 text-slate-300">
-                <MapPin className="w-3.5 h-3.5 text-[#FFC107] shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-brand-gold shrink-0" />
                 <span>Nairobi, Kenya</span>
               </li>
             </ul>

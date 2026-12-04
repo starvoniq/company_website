@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { StarVoniqLogo } from './StarVoniqLogo';
@@ -7,140 +7,181 @@ interface NavbarProps {
   onOpenContactModal?: () => void;
 }
 
+const navLinks = [
+  { name: 'Home', href: '/', sectionId: 'hero' },
+  { name: 'Services', href: '/services', sectionId: 'services' },
+  { name: 'Work', href: '/portfolio', sectionId: 'portfolio' },
+  { name: 'About', href: '/about', sectionId: 'team' },
+];
+
+const sectionNavPaths: Record<string, string> = {
+  hero: '/',
+  services: '/services',
+  portfolio: '/portfolio',
+  'why-us': '/about',
+  process: '/about',
+  team: '/about',
+  testimonials: '/about',
+};
+
+const trackedSectionIds = Object.keys(sectionNavPaths);
+
 export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    if (location.pathname !== '/') {
+      return;
+    }
 
-  const navLinks = [
-    { name: 'Home', href: '/', sectionId: 'hero' },
-    { name: 'Services', href: '/services', sectionId: 'services' },
-    { name: 'Solutions', href: '/services#solutions', sectionId: 'why-us' },
-    { name: 'Portfolio', href: '/portfolio', sectionId: 'portfolio' },
-    { name: 'About Us', href: '/about', sectionId: 'team' },
-    { name: 'Blog', href: '/blog', sectionId: 'blog' },
-    { name: 'Contact', href: '/contact', sectionId: 'contact' },
-  ];
+    const sections = trackedSectionIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
 
-  const handleNavClick = (link: typeof navLinks[0], e: React.MouseEvent) => {
-    setMobileMenuOpen(false);
-    
-    // If on homepage and section exists, smooth scroll to it
-    if (location.pathname === '/' && link.sectionId) {
-      const el = document.getElementById(link.sectionId);
-      if (el) {
-        e.preventDefault();
-        el.scrollIntoView({ behavior: 'smooth' });
+    if (!sections.length) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visibleSection) {
+          setActiveSection(visibleSection.target.id);
+        }
+      },
+      {
+        rootMargin: '-25% 0px -60% 0px',
+        threshold: [0, 0.25, 0.5, 0.75],
+      },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const closeMenu = () => setMobileMenuOpen(false);
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeMenu();
       }
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+    window.addEventListener('popstate', closeMenu);
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('popstate', closeMenu);
+    };
+  }, [mobileMenuOpen]);
+
+  const activePath =
+    location.pathname === '/'
+      ? sectionNavPaths[activeSection] ?? '/'
+      : location.pathname;
+
+  const handleNavClick = (
+    link: (typeof navLinks)[number],
+    event: React.MouseEvent,
+  ) => {
+    setMobileMenuOpen(false);
+
+    if (location.pathname !== '/') return;
+
+    const section = document.getElementById(link.sectionId);
+    if (!section) return;
+
+    event.preventDefault();
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setActiveSection(link.sectionId);
+  };
+
+  const openContact = () => {
+    setMobileMenuOpen(false);
+    if (onOpenContactModal) {
+      onOpenContactModal();
+    } else {
+      navigate('/contact');
     }
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md py-3 border-b border-slate-200/90 shadow-xs'
-          : 'bg-white/80 backdrop-blur-md py-4 border-b border-slate-200/60'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Brand Logo */}
-          <StarVoniqLogo />
+    <header className="fixed inset-x-0 top-0 z-50  bg-brand-gold/90 backdrop-blur-sm">
+      <div className="page-container flex min-h-16 items-center justify-between gap-6 py-2">
+        <StarVoniqLogo size="sm" />
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1 p-1 bg-slate-100/80 rounded-full border border-slate-200 backdrop-blur-sm text-xs font-semibold">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.name}
-                to={link.href}
-                onClick={(e) => handleNavClick(link, e)}
-                className={({ isActive }) =>
-                  `px-4 py-1.5 rounded-full transition-all duration-200 ${
-                    isActive && location.pathname === link.href && !location.hash
-                      ? 'bg-white text-[#2563EB] shadow-xs font-bold'
-                      : 'text-slate-700 hover:text-[#2563EB] hover:bg-white/60'
-                  }`
-                }
-              >
-                {link.name}
-              </NavLink>
-            ))}
-          </nav>
-
-          {/* Desktop CTA Button: "Let's Talk ->" */}
-          <div className="hidden lg:flex items-center">
-            <button
-              onClick={() => {
-                if (onOpenContactModal) {
-                  onOpenContactModal();
-                } else {
-                  navigate('/contact');
-                }
-              }}
-              className="group btn-shimmer relative inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#FFC107] hover:bg-[#F4B400] text-[#0B1F4D] font-extrabold text-xs tracking-wider uppercase shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 cursor-pointer"
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.name}
+              to={link.href}
+              onClick={(event) => handleNavClick(link, event)}
+              aria-current={activePath === link.href ? 'page' : undefined}
+              className={`border-b-2 px-3 py-2 text-sm font-semibold transition-colors ${
+                activePath === link.href
+                  ? 'border-brand-blue text-brand-blue'
+                  : 'border-transparent text-slate-600 hover:text-brand-navy'
+              }`}
             >
-              <span>Let's Talk</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#0B1F4D]" />
-            </button>
-          </div>
+              {link.name}
+            </NavLink>
+          ))}
+        </nav>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center lg:hidden">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-[#0B1F4D] hover:bg-slate-100 transition-colors"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
+        <button type="button" onClick={openContact} className="brand-button hidden px-4 py-2.5 lg:inline-flex">
+          <span>Let&apos;s Talk</span>
+          <ArrowUpRight className="h-4 w-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          className="rounded-lg p-2 text-brand-navy transition-colors hover:bg-slate-100 lg:hidden"
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+        >
+          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-slate-200 px-6 py-6 shadow-xl animate-in slide-in-from-top duration-200">
-          <div className="flex flex-col space-y-3">
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {navLinks.map((link) => (
               <NavLink
                 key={link.name}
                 to={link.href}
-                onClick={(e) => handleNavClick(link, e)}
-                className="text-base font-semibold text-slate-800 hover:text-[#2563EB] py-1.5 px-2 rounded-lg hover:bg-blue-50 transition-colors"
+                onClick={(event) => handleNavClick(link, event)}
+                aria-current={activePath === link.href ? 'page' : undefined}
+                className={`rounded-lg px-3 py-3 text-sm font-semibold transition-colors ${
+                  activePath === link.href
+                    ? 'bg-blue-50 text-brand-blue'
+                    : 'text-slate-700 hover:bg-slate-50 hover:text-brand-navy'
+                }`}
               >
                 {link.name}
               </NavLink>
             ))}
-            <div className="pt-4 border-t border-slate-200">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  if (onOpenContactModal) {
-                    onOpenContactModal();
-                  } else {
-                    navigate('/contact');
-                  }
-                }}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-[#FFC107] hover:bg-[#F4B400] text-[#0B1F4D] font-bold text-sm shadow-md shadow-amber-500/25"
-              >
-                <span>Let's Talk</span>
-                <ArrowUpRight className="w-4 h-4 text-[#0B1F4D]" />
-              </button>
-            </div>
+            <button type="button" onClick={openContact} className="brand-button mt-3 w-full">
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
 };
-
