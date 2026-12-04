@@ -10,19 +10,19 @@ export const ServicesPage: React.FC = () => {
   const getIcon = (id: string) => {
     switch (id) {
       case 'web-dev':
-        return <Globe className="w-6 h-6 text-[#2563EB]" />;
+        return <Globe className="w-6 h-6 text-brand-blue" />;
       case 'software-dev':
-        return <Code2 className="w-6 h-6 text-[#3B82F6]" />;
+        return <Code2 className="w-6 h-6 text-blue-500" />;
       case 'iot-solutions':
         return <Wifi className="w-6 h-6 text-sky-600" />;
       case 'ai-ml':
-        return <Cpu className="w-6 h-6 text-[#F4B400]" />;
+        return <Cpu className="w-6 h-6 text-brand-gold-hover" />;
       case 'design-3d':
-        return <Layers className="w-6 h-6 text-[#2563EB]" />;
+        return <Layers className="w-6 h-6 text-brand-blue" />;
       case 'security-systems':
-        return <ShieldCheck className="w-6 h-6 text-[#0B1F4D]" />;
+        return <ShieldCheck className="w-6 h-6 text-brand-navy" />;
       default:
-        return <Globe className="w-6 h-6 text-[#2563EB]" />;
+        return <Globe className="w-6 h-6 text-brand-blue" />;
     }
   };
 
@@ -32,10 +32,10 @@ export const ServicesPage: React.FC = () => {
         
         {/* Page Header */}
         <div className="max-w-3xl mb-16">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#2563EB] block mb-3">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-brand-blue block mb-3">
             CAPABILITIES & INFRASTRUCTURE
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#0B1F4D] tracking-tight leading-[1.08] mb-4">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-navy tracking-tight leading-[1.08] mb-4">
             Connected Systems, Engineered For Scale.
           </h1>
           <p className="text-slate-600 text-base leading-relaxed font-normal">
@@ -49,7 +49,7 @@ export const ServicesPage: React.FC = () => {
             <div
               key={service.id}
               id={service.id}
-              className="p-8 sm:p-10 rounded-3xl bg-[#F8FAFC] border border-[#E5E7EB] hover:border-[#2563EB]/40 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm hover:shadow-lg"
+              className="p-8 sm:p-10 rounded-3xl bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center  "
             >
               {/* Left Column */}
               <div className="lg:col-span-5">
@@ -58,13 +58,13 @@ export const ServicesPage: React.FC = () => {
                     {getIcon(service.id)}
                   </div>
                   {service.badge && (
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#2563EB] border border-blue-200">
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-brand-blue border border-blue-200">
                       {service.badge}
                     </span>
                   )}
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F4D] mb-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy mb-3">
                   {service.title}
                 </h2>
                 <p className="text-slate-600 text-sm leading-relaxed mb-6">
@@ -76,7 +76,7 @@ export const ServicesPage: React.FC = () => {
                     setSelectedService(service.id);
                     setIsContactOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFC107] hover:bg-[#F4B400] text-[#0B1F4D] font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shadow-md shadow-amber-500/20"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-gold hover:bg-brand-gold-hover text-brand-navy font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer  "
                 >
                   <span>Request A Quote</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -84,15 +84,15 @@ export const ServicesPage: React.FC = () => {
               </div>
 
               {/* Right Column: Features and Tech Stack */}
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-sm">
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 bg-white p-6 rounded-2xl border border-brand-border ">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B1F4D] mb-3">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-brand-navy mb-3">
                     Deliverables & Focus
                   </h4>
                   <ul className="space-y-2">
                     {service.features?.map((f, i) => (
                       <li key={i} className="flex items-center gap-2 text-xs text-slate-700">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-brand-blue shrink-0" />
                         <span>{f}</span>
                       </li>
                     ))}
@@ -100,14 +100,14 @@ export const ServicesPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B1F4D] mb-3">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-brand-navy mb-3">
                     Core Technologies
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {service.technologies?.map((tech, i) => (
                       <span
                         key={i}
-                        className="px-2.5 py-1 rounded-lg text-xs bg-[#F8FAFC] border border-[#E5E7EB] text-[#1E293B]"
+                        className="px-2.5 py-1 rounded-lg text-xs bg-brand-canvas border border-brand-border text-brand-ink"
                       >
                         {tech}
                       </span>
