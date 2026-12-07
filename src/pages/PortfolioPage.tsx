@@ -35,7 +35,7 @@ export const PortfolioPage: React.FC = () => {
       <div className="page-container py-10 sm:py-14">
         {/* Filter Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10">
-          <span className="flex items-center gap-1.5 text-xs mr-2">
+          <span className="flex items-center gap-1.5 text-xs mr-2 text-white">
             <Filter className="w-3.5 h-3.5" />
             Filter:
           </span>
@@ -47,7 +47,7 @@ export const PortfolioPage: React.FC = () => {
               aria-pressed={activeCategory === cat}
               className={`px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer whitespace-nowrap ${
                 activeCategory === cat
-                  ? 'bg-brand-crimson text-brand-obsidian'
+                  ? 'bg-brand-crimson text-brand-navy'
                   : 'border border-slate-300 bg-white text-slate-600 hover:border-brand-crimson hover:text-brand-obsidian'
               }`}
             >

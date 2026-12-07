@@ -1,6 +1,6 @@
 import React from 'react';
-import { teamData } from '../data/siteData';
 import { MapPin, Target, CheckCircle2 } from 'lucide-react';
+import { Team } from '../components/Team';
 
 export const AboutPage: React.FC = () => {
   return (
@@ -10,7 +10,7 @@ export const AboutPage: React.FC = () => {
         {/* Story & Vision Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
           <div className="lg:col-span-7">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-brand-blue block mb-3">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-white block mb-3">
               ABOUT STARVONIQ
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-navy tracking-tight leading-[1.08] mb-6">
@@ -23,15 +23,15 @@ export const AboutPage: React.FC = () => {
               By connecting physical sensors, digital platforms, data, and edge intelligence, we create practical, scalable solutions—from early architecture through global deployment.
             </p>
             
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-mono border border-slate-200">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5  bg-slate-100 text-slate-700 text-xs font-mono border border-slate-200">
               <MapPin className="w-3.5 h-3.5 text-brand-blue shrink-0" />
               <span>HQ: Nairobi, Kenya • Global Distributed Engineering</span>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="p-8 rounded-3xl bg-white border border-slate-200/90   relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-brand-blue/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="p-8 rounded-sxl bg-white border border-slate-200/90   relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-brand-blue/10  blur-2xl pointer-events-none" />
               <div className="flex items-center gap-3 mb-4">
                 <Target className="w-5 h-5 text-brand-blue" />
                 <h3 className="text-lg font-bold text-brand-navy">Our Mission</h3>
@@ -62,39 +62,14 @@ export const AboutPage: React.FC = () => {
         {/* Team Showcase */}
         <div>
           <div className="max-w-2xl mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-blue block mb-2">
+            <span className="text-xs font-bold uppercase tracking-widest text-white block mb-2">
               LEADERSHIP & ENGINEERING
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
               The Minds Behind StarVoniq
             </h2>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {teamData.map((member) => (
-              <div
-                key={member.id}
-                className="p-6 rounded-3xl bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-all duration-300 flex flex-col justify-between group  "
-              >
-                <div>
-                  <div className="relative aspect-square w-full rounded-lg overflow-hidden bg-slate-100 mb-5 border border-brand-border">
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-
-                  <h3 className="text-lg font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
-                    {member.name}
-                  </h3>
-                  <p className="text-xs font-semibold text-brand-blue mb-3">
-                    {member.role}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <Team />
         </div>
 
       </div>

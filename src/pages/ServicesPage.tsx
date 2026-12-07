@@ -27,18 +27,18 @@ export const ServicesPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-32 pb-24 text-left bg-white min-h-screen bg-tech-grid">
+    <div className="pt-32 pb-24 text-left bg-brand-gold min-h-screen bg-tech-grid">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Page Header */}
         <div className="max-w-3xl mb-16">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-brand-blue block mb-3">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-white block mb-3">
             CAPABILITIES & INFRASTRUCTURE
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-navy tracking-tight leading-[1.08] mb-4">
             Connected Systems, Engineered For Scale.
           </h1>
-          <p className="text-slate-600 text-base leading-relaxed font-normal">
+          <p className="text-white text-base leading-relaxed font-normal">
             StarVoniq brings together software engineering, IoT telemetry and embedded hardware, AI model pipelines, and secure infrastructure into unified, production-ready solutions.
           </p>
         </div>
@@ -49,16 +49,16 @@ export const ServicesPage: React.FC = () => {
             <div
               key={service.id}
               id={service.id}
-              className="p-8 sm:p-10 rounded-3xl bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center  "
+              className="p-8 sm:p-10 rounded-xl bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center  "
             >
               {/* Left Column */}
               <div className="lg:col-span-5">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl   flex items-center justify-center">
                     {getIcon(service.id)}
                   </div>
                   {service.badge && (
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-brand-blue border border-blue-200">
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold  text-brand-blue">
                       {service.badge}
                     </span>
                   )}

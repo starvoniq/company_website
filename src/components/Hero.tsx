@@ -50,7 +50,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onViewWork }) => (
           </ul>
         </div>
 
-        <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-3xl border-4 border-brand-navy bg-brand-navy lg:col-span-6">
+        <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-xl border-4 border-brand-navy bg-brand-navy lg:col-span-6">
           <img
             src="/images/starvoniq-brand.png"
             alt="StarVoniq emblem and wordmark surrounded by a connected star field"
