@@ -89,7 +89,7 @@ export const ProcessSection: React.FC = () => {
           {/* 7 Connected Steps Horizontal Timeline with Flow Beam */}
           <div className="relative z-10">
             {/* Glowing Animated Energy Beam (Desktop) */}
-            <div className="pointer-events-none absolute left-[7.14%] right-[7.14%] top-[42px] z-0 hidden h-[2px] lg:block">
+            <div className="pointer-events-none absolute left-[7.14%] right-[7.14%] top-10.5 z-0 hidden h-0.5 lg:block">
               {/* Base subtle guide line */}
               <div className="absolute inset-0 bg-white/15" />
               
@@ -127,7 +127,7 @@ export const ProcessSection: React.FC = () => {
                     className={`group flex h-full w-full flex-col items-center rounded-2xl border p-3.5 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold ${
                       isActive
                         ? 'border-brand-gold bg-brand-gold'
-                        : 'border-white/10 bg-white/[0.05] hover:border-brand-cyan/70 hover:bg-white/[0.10]'
+                        : 'border-white/10 bg-white/5 hover:border-brand-cyan/70 hover:bg-white/'
                     }`}
                   >
                     {/* Node icon box with glowing aura when active */}
@@ -162,7 +162,7 @@ export const ProcessSection: React.FC = () => {
                     </h3>
 
                     {/* Description */}
-                    <p className={`max-w-[140px] text-[11px] font-normal leading-relaxed transition-colors ${
+                    <p className={`max-w-35 text-[11px] font-normal leading-relaxed transition-colors ${
                       isActive ? 'text-brand-navy' : 'text-slate-300 group-hover:text-white'
                     }`}>
                       {step.description}

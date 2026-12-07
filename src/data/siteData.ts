@@ -97,6 +97,15 @@ export const servicesData: ServiceItem[] = [
 ];
 
 export const projectsData: ProjectItem[] = [
+    {
+    id: 'biasharasmart',
+    title: 'BiasharaSmart',
+    category: 'Business Software',
+    tag: 'POS • Inventory • Cash Flow',
+    image: '/images/biasharasmart.jpg',
+    description: 'A POS, inventory, and cash flow platform for businesses to track sales, stock, and profits effortlessly.',
+    link: '#',
+  },
   {
     id: 'hotflames-biogas',
     title: 'Hotflames Biogas',
@@ -123,15 +132,6 @@ export const projectsData: ProjectItem[] = [
     image: '/images/captain-glassmart.png',
     description: 'Comprehensive digital catalog and supplier platform for architectural glass, aluminium fittings, hardware tools, and building solutions.',
     link: 'https://captain-glassmart-hardware.vercel.app',
-  },
-  {
-    id: 'biasharasmart',
-    title: 'BiasharaSmart',
-    category: 'Business Software',
-    tag: 'POS • Inventory • Cash Flow',
-    image: '/images/biasharasmart.jpg',
-    description: 'A POS, inventory, and cash flow platform for businesses to track sales, stock, and profits effortlessly.',
-    link: '#',
   },
 ];
 
