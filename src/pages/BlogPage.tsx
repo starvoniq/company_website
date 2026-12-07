@@ -26,10 +26,10 @@ export const BlogPage: React.FC = () => {
             {blogPostsData.map((post) => (
               <article
                 key={post.id}
-                className="p-6 rounded-3xl bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-all duration-300 flex flex-col justify-between group cursor-pointer  "
+                className="p-6 rounded-xl bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-all duration-300 flex flex-col justify-between group cursor-pointer  "
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 mb-5 border border-brand-border">
+                  <div className="relative aspect-16/10 w-full rounded-2xl overflow-hidden bg-slate-100 mb-5 border border-brand-border">
                     <img
                       src={post.image}
                       alt={post.title}
@@ -77,8 +77,8 @@ export const BlogPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="py-20 px-8 text-center bg-brand-canvas rounded-3xl border border-brand-border max-w-2xl mx-auto ">
-            <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-brand-blue mx-auto mb-4">
+          <div className="py-20 px-8 text-center bg-brand-canvas rounded-xl border border-brand-border max-w-2xl mx-auto ">
+            <div className="w-14 h-14 rounded-2xl bg-blue-50  flex items-center justify-center text-brand-blue mx-auto mb-4">
               <BookOpen className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-bold text-brand-navy mb-2">No Articles Published Yet</h3>

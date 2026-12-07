@@ -85,7 +85,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-white border border-brand-border rounded-3xl p-6 sm:p-8  overflow-hidden text-left">
+      <div className="relative w-full max-w-2xl bg-white border border-brand-border rounded-xl p-6 sm:p-8  overflow-hidden text-left">
         
         {/* Subtle glow corner */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-brand-blue/5 rounded-full blur-3xl pointer-events-none" />

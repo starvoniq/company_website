@@ -114,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50  bg-brand-gold/90 backdrop-blur-sm">
+    <header className="fixed inset-x-0 top-0 z-50 bg-brand-gold/90 backdrop-blur-sm">
       <div className="page-container flex min-h-16 items-center justify-between gap-6 py-2">
         <StarVoniqLogo size="sm" />
 
@@ -127,7 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
               aria-current={activePath === link.href ? 'page' : undefined}
               className={`border-b-2 px-3 py-2 text-sm font-semibold transition-colors ${
                 activePath === link.href
-                  ? 'border-brand-blue text-brand-blue'
+                  ? 'border-brand-blue text-white'
                   : 'border-transparent text-slate-600 hover:text-brand-navy'
               }`}
             >

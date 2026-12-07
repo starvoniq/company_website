@@ -51,7 +51,7 @@ export const WhyChooseUs: React.FC = () => {
           {features.map((item) => (
             <div
               key={item.title}
-              className="surface-card group flex flex-col text-left p-7 transition-colors hover:border-brand-blue"
+              className="surface-card group flex flex-col text-left p-7 transition-colors bg-brand-gold hover:border-brand-blue"
             >
               <div className="flex items-center justify-between mb-5">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 transition-colors group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white">
@@ -59,7 +59,7 @@ export const WhyChooseUs: React.FC = () => {
                     {item.icon}
                   </span>
                 </div>
-                <span className="text-[10px] font-mono font-bold tracking-wider text-slate-400 group-hover:text-brand-blue transition-colors">
+                <span className="text-[10px] font-mono font-bold tracking-wider text-white group-hover:text-brand-blue transition-colors">
                   {item.tag}
                 </span>
               </div>

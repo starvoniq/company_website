@@ -60,12 +60,12 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-32 pb-24 text-left bg-white min-h-screen bg-tech-grid">
+    <div className="pt-32 pb-24 text-left bg-brand-gold min-h-screen bg-tech-grid">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Page Header */}
         <div className="max-w-3xl mb-16">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-brand-blue block mb-3">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-white block mb-3">
             DIRECT ENGAGEMENT
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-navy tracking-tight leading-[1.08] mb-4">
@@ -81,11 +81,11 @@ export const ContactPage: React.FC = () => {
           
           {/* Left Column: Direct Info */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="p-8 rounded-3xl bg-brand-canvas border border-brand-border space-y-6 ">
+            <div className="p-8 rounded-xl bg-brand-canvas border border-brand-border space-y-6 ">
               <h3 className="text-xl font-bold text-brand-navy mb-2">Direct Contact</h3>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-brand-blue shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-blue-50  flex items-center justify-center text-brand-blue shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
@@ -97,7 +97,7 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-brand-blue shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-blue-50  flex items-center justify-center text-brand-blue shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
@@ -109,7 +109,7 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-brand-blue shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-blue-50  flex items-center justify-center text-brand-blue shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -121,7 +121,7 @@ export const ContactPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-8 rounded-3xl bg-brand-canvas border border-blue-200/70 ">
+            <div className="p-8 rounded-xl bg-brand-canvas /70 ">
               <h4 className="text-base font-bold text-brand-navy mb-2">Fast Turnaround Guarantee</h4>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 We respect your time. Every project inquiry receives an initial engineering evaluation and proposed technical roadmap within 24 business hours.
@@ -131,7 +131,7 @@ export const ContactPage: React.FC = () => {
 
           {/* Right Column: Contact Form */}
           <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 rounded-3xl bg-brand-canvas border border-brand-border  relative">
+            <div className="p-8 sm:p-10 rounded-xl bg-brand-canvas border border-brand-border  relative">
               {isSubmitted ? (
                 <div className="py-16 text-center flex flex-col items-center justify-center">
                   <div className="w-16 h-16 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center mb-4">

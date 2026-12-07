@@ -17,12 +17,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-3xl bg-white border border-brand-border rounded-3xl overflow-hidden  text-left max-h-[90vh] flex flex-col">
+      <div className="relative w-full max-w-3xl bg-white border border-brand-border rounded-xl overflow-hidden  text-left max-h-[90vh] flex flex-col">
         
         {/* Header bar */}
         <div className="flex items-center justify-between p-6 border-b border-brand-border shrink-0 bg-brand-canvas">
           <div className="flex items-center gap-2.5">
-            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-brand-blue border border-blue-200">
+            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-brand-blue ">
               {project.tag}
             </span>
             <span className="text-xs text-slate-500 font-medium">
@@ -41,7 +41,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         {/* Scrollable Body */}
         <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
           {/* Main Screenshot */}
-          <div className="relative aspect-[21/10] w-full rounded-2xl overflow-hidden border border-brand-border bg-slate-950">
+          <div className="relative aspect-21/10 w-full rounded-2xl overflow-hidden border border-brand-border bg-slate-950">
             <img
               src={project.image}
               alt={project.title}

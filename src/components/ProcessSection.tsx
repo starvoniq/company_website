@@ -42,7 +42,7 @@ export const ProcessSection: React.FC = () => {
   };
 
   return (
-    <section id="process" className="section-shell scroll-mt-24 overflow-hidden bg-brand-canvas">
+    <section id="process" className="section-shell scroll-mt-24 overflow-hidden bg-brand-gold">
       <div className="section-container">
         
         {/* Title area */}
@@ -52,8 +52,8 @@ export const ProcessSection: React.FC = () => {
               DELIVERY LIFECYCLE
             </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-brand-navy leading-tight mb-3">
-            From Architecture To <span className="text-brand-blue">Deployment.</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight mb-3">
+            From Architecture To <span className="text-brand-navy">Deployment.</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 max-w-xl font-normal leading-relaxed">
             A rigorous engineering roadmap ensuring transparent milestones, verified quality, and seamless operational handoffs.
@@ -61,7 +61,7 @@ export const ProcessSection: React.FC = () => {
         </div>
 
         {/* Cosmic Constellation Stage with stars.jpg Backdrop */}
-        <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-brand-navy p-6 sm:p-8 lg:p-10">
+        <div className="relative overflow-hidden rounded-xl border border-slate-800 bg-brand-navy p-6 sm:p-8 lg:p-10">
           {/* Cosmic Starfield Image Backdrop */}
           <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
             <img 
