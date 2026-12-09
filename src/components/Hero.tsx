@@ -1,6 +1,12 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
+const HeroGlobeExperience = React.lazy(() =>
+  import('./hero-globe/HeroGlobeExperience').then((module) => ({
+    default: module.HeroGlobeExperience,
+  })),
+);
+
 interface HeroProps {
   onStartProject?: () => void;
   onViewWork?: () => void;
@@ -50,16 +56,21 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onViewWork }) => (
           </ul>
         </div>
 
-        <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-xl border-4 border-brand-navy bg-brand-navy lg:col-span-6">
-          <img
-            src="/images/starvoniq-brand.png"
-            alt="StarVoniq emblem and wordmark surrounded by a connected star field"
-            width={1100}
-            height={950}
-            loading="eager"
-            className="block h-auto w-full"
-          />
-        </figure>
+        <div className="mx-auto w-full max-w-xl lg:col-span-6">
+          <React.Suspense
+            fallback={
+              <div className="mx-auto flex aspect-square w-full max-w-[560px] items-center justify-center">
+                <img
+                  src="/images/earth-daymap.jpg"
+                  alt="Geographically accurate Earth texture"
+                  className="aspect-square w-[58%] rounded-full border border-sky-300/50 object-cover shadow-[0_0_40px_rgba(74,181,232,0.2)]"
+                />
+              </div>
+            }
+          >
+            <HeroGlobeExperience onStartProject={onStartProject} />
+          </React.Suspense>
+        </div>
       </div>
     </div>
   </section>

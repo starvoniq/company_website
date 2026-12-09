@@ -9,6 +9,22 @@ export interface ServiceItem {
   technologies?: string[];
 }
 
+export type TechnologyDomainId =
+  | 'software-engineering'
+  | 'artificial-intelligence'
+  | 'iot-connected-systems'
+  | 'cybersecurity'
+  | 'data-engineering-analytics';
+
+export interface TechnologyDomain {
+  id: TechnologyDomainId;
+  label: string;
+  shortLabel: string;
+  description: string;
+  angleDeg: number;
+  latLon: [number, number];
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -16,6 +32,7 @@ export interface ProjectItem {
   tag: string;
   image: string;
   description: string;
+  domainId?: TechnologyDomainId;
   client?: string;
   year?: string;
   link?: string;

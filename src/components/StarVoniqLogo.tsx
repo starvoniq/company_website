@@ -38,7 +38,7 @@ export const StarVoniqLogo: React.FC<LogoProps> = ({
     <Link to="/" className={`inline-flex items-center gap-3 group select-none ${className}`}>
       {/* Official StarVoniq Emblem */}
       <div
-        className={`relative ${iconSizes[size]} shrink-0 rounded-xl overflow-hidden border ${
+        className={`relative ${iconSizes[size]} shrink-0 overflow-hidden border ${
           isDark
             ? 'border-white/20 bg-navy group-hover:border-golden-yellow'
             : 'border-divider bg-navy group-hover:border-accent'

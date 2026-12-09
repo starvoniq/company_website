@@ -7,7 +7,13 @@ interface CtaBannerProps {
 }
 
 export const CtaBanner: React.FC<CtaBannerProps> = ({ onStartProject, onExploreWork }) => (
-  <section className="bg-dark-panel py-16 text-dark-panel-text sm:py-20">
+  <section
+    className="bg-dark-panel bg-cover bg-center py-16 text-dark-panel-text sm:py-20"
+    style={{
+      backgroundImage:
+        'linear-gradient(rgba(11, 31, 77, 0.45), rgba(11, 31, 77, 0.45)), url("/images/cta-bg.jpeg")',
+    }}
+  >
     <div className="page-container">
       <div className="grid grid-cols-1 items-end gap-8 border-y border-brand-gold/50 py-10 sm:py-14 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-8">
