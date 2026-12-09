@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
 import { servicesData } from '../data/siteData';
-import { ContactModal } from '../components/ContactModal';
 import { ArrowRight, CheckCircle2, Code2, Globe, Wifi, Cpu, Layers, ShieldCheck } from 'lucide-react';
 
-export const ServicesPage: React.FC = () => {
-  const [isContactOpen, setIsContactOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState('web-dev');
+interface ServicesPageProps {
+  onOpenContactModal: (service?: string) => void;
+}
+
+export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenContactModal }) => {
 
   const getIcon = (id: string) => {
     switch (id) {
@@ -14,9 +14,9 @@ export const ServicesPage: React.FC = () => {
       case 'software-dev':
         return <Code2 className="w-6 h-6 text-blue-500" />;
       case 'iot-solutions':
-        return <Wifi className="w-6 h-6 text-sky-600" />;
+        return <Wifi className="w-6 h-6 text-royal-blue" />;
       case 'ai-ml':
-        return <Cpu className="w-6 h-6 text-brand-gold-hover" />;
+        return <Cpu className="w-6 h-6 text-deep-gold" />;
       case 'design-3d':
         return <Layers className="w-6 h-6 text-brand-blue" />;
       case 'security-systems':
@@ -27,18 +27,18 @@ export const ServicesPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-32 pb-24 text-left bg-brand-gold min-h-screen bg-tech-grid">
+    <div className="min-h-screen bg-page pt-32 pb-24 text-left">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Page Header */}
         <div className="max-w-3xl mb-16">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-white block mb-3">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-accent block mb-3">
             CAPABILITIES & INFRASTRUCTURE
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-navy tracking-tight leading-[1.08] mb-4">
             Connected Systems, Engineered For Scale.
           </h1>
-          <p className="text-white text-base leading-relaxed font-normal">
+          <p className="text-body text-base leading-relaxed font-normal">
             StarVoniq brings together software engineering, IoT telemetry and embedded hardware, AI model pipelines, and secure infrastructure into unified, production-ready solutions.
           </p>
         </div>
@@ -67,16 +67,15 @@ export const ServicesPage: React.FC = () => {
                 <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy mb-3">
                   {service.title}
                 </h2>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                <p className="text-body text-sm leading-relaxed mb-6">
                   {service.description}
                 </p>
 
                 <button
                   onClick={() => {
-                    setSelectedService(service.id);
-                    setIsContactOpen(true);
+                    onOpenContactModal(service.id);
                   }}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-gold hover:bg-brand-gold-hover text-brand-navy font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer  "
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cta hover:bg-cta-hover text-cta-text font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   <span>Request A Quote</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -91,7 +90,7 @@ export const ServicesPage: React.FC = () => {
                   </h4>
                   <ul className="space-y-2">
                     {service.features?.map((f, i) => (
-                      <li key={i} className="flex items-center gap-2 text-xs text-slate-700">
+                      <li key={i} className="flex items-center gap-2 text-xs text-body">
                         <CheckCircle2 className="w-3.5 h-3.5 text-brand-blue shrink-0" />
                         <span>{f}</span>
                       </li>
@@ -122,11 +121,6 @@ export const ServicesPage: React.FC = () => {
 
       </div>
 
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-        defaultService={selectedService}
-      />
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Hero } from '../components/Hero';
 import { ServicesSection } from '../components/ServicesSection';
 import { WorkSection } from '../components/WorkSection';
@@ -7,15 +7,13 @@ import { ProcessSection } from '../components/ProcessSection';
 import { TeamSection } from '../components/TeamSection';
 // import { TestimonialsSection } from '../components/TestimonialsSection';
 import { CtaBanner } from '../components/CtaBanner';
-import { ContactModal } from '../components/ContactModal';
+interface HomePageProps {
+  onOpenContactModal: (service?: string) => void;
+}
 
-export const HomePage: React.FC = () => {
-  const [isContactOpen, setIsContactOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState('web-dev');
-
+export const HomePage: React.FC<HomePageProps> = ({ onOpenContactModal }) => {
   const handleStartProject = (serviceId = 'web-dev') => {
-    setSelectedService(serviceId);
-    setIsContactOpen(true);
+    onOpenContactModal(serviceId);
   };
 
   const handleViewWork = () => {
@@ -59,14 +57,6 @@ export const HomePage: React.FC = () => {
         onExploreWork={handleViewWork}
       />
 
-      {/* Interactive Modals */}
-      {isContactOpen && (
-        <ContactModal
-          isOpen
-          onClose={() => setIsContactOpen(false)}
-          defaultService={selectedService}
-        />
-      )}
     </main>
   );
 };
