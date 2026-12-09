@@ -40,8 +40,8 @@ export const StarVoniqLogo: React.FC<LogoProps> = ({
       <div
         className={`relative ${iconSizes[size]} shrink-0 rounded-xl overflow-hidden border ${
           isDark
-            ? 'border-white/20 bg-brand-navy group-hover:border-brand-gold'
-            : 'border-slate-200 bg-brand-navy group-hover:border-brand-blue'
+            ? 'border-white/20 bg-navy group-hover:border-golden-yellow'
+            : 'border-divider bg-navy group-hover:border-accent'
         } transition-transform duration-300 group-hover:scale-105`}
       >
         <img
@@ -54,14 +54,14 @@ export const StarVoniqLogo: React.FC<LogoProps> = ({
       {showText && (
         <div className="flex flex-col text-left">
           <div className={`font-extrabold tracking-tight font-sans leading-none flex items-center ${titleSizes[size]}`}>
-            <span className={`${isDark ? 'text-white group-hover:text-slate-100' : 'text-brand-navy group-hover:text-brand-blue'} transition-colors`}>
+            <span className={`${isDark ? 'text-white group-hover:text-dark-panel-text/75' : 'text-heading group-hover:text-accent'} transition-colors`}>
               Star
             </span>
-            <span className="text-brand-blue">
+            <span className="text-accent">
               Voniq
             </span>
           </div>
-          <span className={`font-bold uppercase ${isDark ? 'text-slate-400 group-hover:text-brand-gold' : 'text-brand-ink/70 group-hover:text-brand-blue'} mt-1 leading-none ${subSizes[size]} transition-colors`}>
+          <span className={`font-bold uppercase ${isDark ? 'text-dark-panel-text/60 group-hover:text-golden-yellow' : 'text-muted group-hover:text-accent'} mt-1 leading-none ${subSizes[size]} transition-colors`}>
             Building Connected Technology
           </span>
         </div>

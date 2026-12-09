@@ -14,7 +14,7 @@ export const StatsRow: React.FC = () => {
       case 'Briefcase':
         return <Briefcase className="w-4 h-4 text-brand-blue" />;
       case 'Star':
-        return <Award className="w-4 h-4 text-brand-gold-hover" />;
+        return <Award className="w-4 h-4 text-deep-gold" />;
       default:
         return <ShieldCheck className="w-4 h-4 text-brand-blue" />;
     }
@@ -33,7 +33,7 @@ export const StatsRow: React.FC = () => {
                 }`}
               >
                 {/* Tech icon box */}
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-100/80 transition-colors group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-divider bg-section-alt transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white">
                   <span className="group-hover:brightness-200 transition-all">
                     {getIcon(stat.iconName)}
                   </span>
@@ -43,7 +43,7 @@ export const StatsRow: React.FC = () => {
                   <span className="text-xl sm:text-2xl font-black text-brand-navy tracking-tight leading-tight group-hover:text-brand-blue transition-colors">
                     {stat.number}
                   </span>
-                  <span className="text-[11px] font-medium text-slate-500 leading-snug">
+                  <span className="text-[11px] font-medium text-muted leading-snug">
                     {stat.label}
                   </span>
                 </div>

@@ -60,18 +60,18 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-32 pb-24 text-left bg-brand-gold min-h-screen bg-tech-grid">
+    <div className="min-h-screen bg-page pt-32 pb-24 text-left">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Page Header */}
         <div className="max-w-3xl mb-16">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-white block mb-3">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-accent block mb-3">
             DIRECT ENGAGEMENT
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-navy tracking-tight leading-[1.08] mb-4">
             Connect With StarVoniq.
           </h1>
-          <p className="text-slate-600 text-base leading-relaxed font-normal">
+          <p className="text-body text-base leading-relaxed font-normal">
             Have a project or technical challenge? Connect directly with our engineering and system architecture team in Nairobi or remotely worldwide.
           </p>
         </div>
@@ -89,7 +89,7 @@ export const ContactPage: React.FC = () => {
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs text-slate-500 block">Phone & WhatsApp</span>
+                  <span className="text-xs text-muted block">Phone & WhatsApp</span>
                   <a href="tel:+254719688799" className="text-brand-navy hover:text-brand-blue font-semibold text-sm transition-colors">
                     +254719688799
                   </a>
@@ -101,7 +101,7 @@ export const ContactPage: React.FC = () => {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs text-slate-500 block">General Inquiries</span>
+                  <span className="text-xs text-muted block">General Inquiries</span>
                   <a href="mailto:starvoniq@gmail.com" className="text-brand-navy hover:text-brand-blue font-semibold text-sm transition-colors">
                     starvoniq@gmail.com
                   </a>
@@ -113,7 +113,7 @@ export const ContactPage: React.FC = () => {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs text-slate-500 block">Headquarters</span>
+                  <span className="text-xs text-muted block">Headquarters</span>
                   <span className="text-brand-navy font-semibold text-sm">
                     Nairobi, Kenya
                   </span>
@@ -123,7 +123,7 @@ export const ContactPage: React.FC = () => {
 
             <div className="p-8 rounded-xl bg-brand-canvas /70 ">
               <h4 className="text-base font-bold text-brand-navy mb-2">Fast Turnaround Guarantee</h4>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-body leading-relaxed">
                 We respect your time. Every project inquiry receives an initial engineering evaluation and proposed technical roadmap within 24 business hours.
               </p>
             </div>
@@ -138,7 +138,7 @@ export const ContactPage: React.FC = () => {
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h3 className="text-2xl font-bold text-brand-navy mb-2">Thank You for Reaching Out!</h3>
-                  <p className="text-slate-600 text-sm max-w-md">
+                  <p className="text-body text-sm max-w-md">
                     Your inquiry has been routed to our technical leadership team. We will get in touch with you shortly.
                   </p>
                 </div>
@@ -148,7 +148,7 @@ export const ContactPage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      <label className="block text-xs font-semibold text-body mb-1.5">
                         Your Full Name *
                       </label>
                       <input
@@ -162,7 +162,7 @@ export const ContactPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      <label className="block text-xs font-semibold text-body mb-1.5">
                         Email Address *
                       </label>
                       <input
@@ -178,7 +178,7 @@ export const ContactPage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      <label className="block text-xs font-semibold text-body mb-1.5">
                         Phone / WhatsApp
                       </label>
                       <input
@@ -191,7 +191,7 @@ export const ContactPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      <label className="block text-xs font-semibold text-body mb-1.5">
                         Interested Service
                       </label>
                       <select
@@ -210,7 +210,7 @@ export const ContactPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    <label className="block text-xs font-semibold text-body mb-1.5">
                       Message / Project Description *
                     </label>
                     <textarea
@@ -233,7 +233,7 @@ export const ContactPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 rounded-full bg-brand-gold hover:bg-brand-gold-hover disabled:opacity-60 text-brand-navy font-bold text-xs uppercase tracking-wider   flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed transition-all"
+                    className="w-full py-3.5 rounded-full bg-cta hover:bg-cta-hover disabled:opacity-60 text-cta-text font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed transition-all"
                   >
                     {isSubmitting ? (
                       <>
@@ -271,7 +271,7 @@ export const ContactPage: React.FC = () => {
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-100/50 transition-colors"
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-section-alt transition-colors"
                 >
                   <span className="text-sm font-bold text-brand-navy">{faq.q}</span>
                   <ChevronDown
@@ -281,7 +281,7 @@ export const ContactPage: React.FC = () => {
                   />
                 </button>
                 {openFaq === index && (
-                  <div className="px-6 pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-brand-border pt-4">
+                  <div className="px-6 pb-6 text-xs sm:text-sm text-body leading-relaxed border-t border-divider pt-4">
                     {faq.a}
                   </div>
                 )}

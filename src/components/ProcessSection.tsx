@@ -17,8 +17,8 @@ export const ProcessSection: React.FC = () => {
   const getStepIcon = (index: number, isActive: boolean) => {
     const iconClass = `w-4 h-4 transition-all duration-300 ${
       isActive
-        ? 'scale-110 text-brand-gold'
-        : 'text-brand-cyan group-hover:text-brand-navy'
+        ? 'scale-110 text-golden-yellow'
+        : 'text-accent group-hover:text-heading'
     }`;
 
     switch (index) {
@@ -42,7 +42,7 @@ export const ProcessSection: React.FC = () => {
   };
 
   return (
-    <section id="process" className="section-shell scroll-mt-24 overflow-hidden bg-brand-gold">
+    <section id="process" className="section-shell scroll-mt-24 overflow-hidden bg-section-alt">
       <div className="section-container">
         
         {/* Title area */}
@@ -52,16 +52,16 @@ export const ProcessSection: React.FC = () => {
               DELIVERY LIFECYCLE
             </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight mb-3">
-            From Architecture To <span className="text-brand-navy">Deployment.</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-heading leading-tight mb-3">
+            From Architecture To <span className="text-accent">Deployment.</span>
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 max-w-xl font-normal leading-relaxed">
+          <p className="text-xs sm:text-sm text-body max-w-xl font-normal leading-relaxed">
             A rigorous engineering roadmap ensuring transparent milestones, verified quality, and seamless operational handoffs.
           </p>
         </div>
 
         {/* Cosmic Constellation Stage with stars.jpg Backdrop */}
-        <div className="relative overflow-hidden rounded-xl border border-slate-800 bg-brand-navy p-6 sm:p-8 lg:p-10">
+        <div className="relative overflow-hidden rounded-xl border border-navy bg-dark-panel p-6 sm:p-8 lg:p-10">
           {/* Cosmic Starfield Image Backdrop */}
           <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
             <img 
@@ -69,7 +69,7 @@ export const ProcessSection: React.FC = () => {
               alt="StarVoniq Constellation"
               className="w-full h-full object-cover opacity-65 mix-blend-screen scale-105 transform -translate-y-4"
             />
-            <div className="absolute inset-0 bg-brand-navy/65" />
+            <div className="absolute inset-0 bg-dark-panel/65" />
           </div>
 
           {/* Top Status Bar HUD */}
@@ -80,8 +80,8 @@ export const ProcessSection: React.FC = () => {
               </span>
             </div>
 
-            <div className="flex items-center gap-1.5 text-[11px] font-mono text-brand-gold font-semibold">
-              <Sparkles className="w-3.5 h-3.5 text-brand-gold animate-pulse" />
+            <div className="flex items-center gap-1.5 text-[11px] font-mono text-golden-yellow font-semibold">
+              <Sparkles className="w-3.5 h-3.5 text-golden-yellow animate-pulse" />
               <span>PHASE 0{activeStep + 1}: {processSteps[activeStep].title.toUpperCase()}</span>
             </div>
           </div>
@@ -95,11 +95,11 @@ export const ProcessSection: React.FC = () => {
               
               {/* Active completed glow line */}
               <div 
-                className="absolute inset-y-0 left-0 bg-brand-gold transition-all duration-700 ease-out"
+                className="absolute inset-y-0 left-0 bg-golden-yellow transition-all duration-700 ease-out"
                 style={{ width: `${(activeStep / (processSteps.length - 1)) * 100}%` }}
               />
               <div 
-                className="absolute top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full bg-brand-gold transition-all duration-700 ease-out"
+                className="absolute top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full bg-golden-yellow transition-all duration-700 ease-out"
                 style={{
                   left: `${(activeStep / (processSteps.length - 1)) * 100}%`,
                   transform: 'translate(-50%, -50%)',
@@ -126,8 +126,8 @@ export const ProcessSection: React.FC = () => {
                     onFocus={() => setActiveStep(idx)}
                     className={`group flex h-full w-full flex-col items-center rounded-2xl border p-3.5 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold ${
                       isActive
-                        ? 'border-brand-gold bg-brand-gold'
-                        : 'border-white/10 bg-white/5 hover:border-brand-cyan/70 hover:bg-white/'
+                        ? 'border-golden-yellow bg-golden-yellow'
+                        : 'border-white/10 bg-white/5 hover:border-accent/70 hover:bg-white/10'
                     }`}
                   >
                     {/* Node icon box with glowing aura when active */}
@@ -136,7 +136,7 @@ export const ProcessSection: React.FC = () => {
                         className={`relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border-2 transition-colors duration-300 ${
                           isActive
                             ? 'border-brand-navy bg-brand-navy'
-                            : 'border-white/20 bg-brand-navy/80 group-hover:border-brand-cyan group-hover:bg-brand-cyan group-hover:scale-105'
+                            : 'border-white/20 bg-navy/80 group-hover:border-accent group-hover:bg-accent group-hover:scale-105'
                         }`}
                       >
                         {getStepIcon(idx, isActive)}
@@ -146,7 +146,7 @@ export const ProcessSection: React.FC = () => {
                     {/* Step number badge */}
                     <span 
                       className={`text-[10px] font-mono font-bold tracking-wider mb-1.5 transition-colors ${
-                        isActive ? 'text-brand-navy' : 'text-slate-400 group-hover:text-brand-cyan'
+                        isActive ? 'text-brand-navy' : 'text-slate-400 group-hover:text-accent'
                       }`}
                     >
                       PHASE 0{idx + 1}

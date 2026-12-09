@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, CheckCircle2, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
 
 interface ContactModalProps {
@@ -19,10 +19,94 @@ export const ContactModal: React.FC<ContactModalProps> = ({
     name: '',
     email: '',
     phone: '',
-    company: '',
     message: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const successTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    setSelectedService(defaultService);
+  }, [isOpen, defaultService]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    triggerRef.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialogRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => !element.hasAttribute('hidden'));
+
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialogRef.current.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (document.activeElement === dialogRef.current) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      triggerRef.current?.focus();
+    };
+  }, [isOpen]);
+
+  useEffect(() => () => {
+    if (successTimeoutRef.current) {
+      clearTimeout(successTimeoutRef.current);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isOpen) return;
+
+    if (successTimeoutRef.current) {
+      clearTimeout(successTimeoutRef.current);
+      successTimeoutRef.current = null;
+    }
+    setIsSubmitted(false);
+    setErrorMessage('');
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -66,12 +150,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           name: '',
           email: '',
           phone: '',
-          company: '',
           message: '',
         });
-        setTimeout(() => {
+        successTimeoutRef.current = setTimeout(() => {
           setIsSubmitted(false);
-          onClose();
+          onCloseRef.current();
         }, 3000);
       } else {
         setErrorMessage(data.message || 'Failed to submit inquiry. Please try again.');
@@ -84,18 +167,32 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-brand-gold border border-brand-border rounded-xl p-6 sm:p-8  overflow-hidden text-left">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/70 backdrop-blur-sm animate-in fade-in duration-200"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onCloseRef.current();
+      }}
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-modal-heading"
+        tabIndex={-1}
+        className="relative w-full max-w-2xl bg-card border border-divider rounded-xl p-6 sm:p-8 overflow-hidden text-left"
+      >
         
         {/* Subtle glow corner */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-brand-blue/5 rounded-xl blur-3xl pointer-events-none" />
 
         {/* Close Button */}
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-6 right-6 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-white hover:text-brand-navy transition-colors cursor-pointer"
+          aria-label="Close contact dialog"
+          className="absolute top-6 right-6 p-2 rounded-xl bg-section-alt hover:bg-divider text-heading transition-colors cursor-pointer"
         >
-          <X className="w-5 h-5 text-brand-gold" />
+          <X className="w-5 h-5 text-heading" />
         </button>
 
         {isSubmitted ? (
@@ -103,21 +200,21 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             <div className="w-16 h-16 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-4">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-2xl font-bold text-brand-navy mb-2">Message Sent Successfully!</h3>
-            <p className="text-white text-sm max-w-sm">
+            <h3 id="contact-modal-heading" className="text-2xl font-bold text-brand-navy mb-2">Message Sent Successfully!</h3>
+            <p className="text-body text-sm max-w-sm">
               Thank you for reaching out to StarVoniq. Our engineering and branding team will review your project and get back to you within 24 hours.
             </p>
           </div>
         ) : (
           <div>
             <div className="mb-6">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-white block mb-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-accent block mb-1">
                 GET IN TOUCH
               </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
+              <h3 id="contact-modal-heading" className="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
                 Let's Build Something Great.
               </h3>
-              <p className="text-xs sm:text-sm text-white mt-1">
+              <p className="text-xs sm:text-sm text-body mt-1">
                 Tell us about your project vision, timeline, and goals.
               </p>
             </div>
@@ -125,7 +222,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Service Selection */}
               <div>
-                <label className="block text-xs font-semibold text-whitemb-2 mb-4">
+                <label className="block text-xs font-semibold text-body mb-4">
                   Select Required Service
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -134,10 +231,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                       key={s.id}
                       type="button"
                       onClick={() => setSelectedService(s.id)}
+                      aria-pressed={selectedService === s.id}
                       className={`text-xs py-2 px-3 rounded-xl border text-center transition-all cursor-pointer ${
                         selectedService === s.id
                           ? 'bg-blue-50 border-brand-gold text-brand-gold font-bold'
-                          : 'bg-brand-canvas border-brand-border text-whitehover:border-slate-300'
+                          : 'bg-card border-divider text-body hover:border-accent'
                       }`}
                     >
                       {s.label}
@@ -149,10 +247,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               {/* Two Column Inputs */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-white mb-1.5">
+                  <label htmlFor="contact-name" className="block text-xs font-semibold text-body mb-1.5">
                     Your Name *
                   </label>
                   <input
+                    id="contact-name"
                     required
                     type="text"
                     placeholder="e.g. Alex Kimani"
@@ -163,10 +262,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-white mb-1.5">
+                  <label htmlFor="contact-email" className="block text-xs font-semibold text-body mb-1.5">
                     Work Email *
                   </label>
                   <input
+                    id="contact-email"
                     required
                     type="email"
                     placeholder="alex@company.com"
@@ -178,10 +278,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-white mb-1.5">
+                <label htmlFor="contact-phone" className="block text-xs font-semibold text-body mb-1.5">
                   Phone / WhatsApp
                 </label>
                 <input
+                  id="contact-phone"
                   type="tel"
                   placeholder="+254 700 000 000"
                   value={formData.phone}
@@ -191,10 +292,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-white mb-1.5">
+                <label htmlFor="contact-message" className="block text-xs font-semibold text-body mb-1.5">
                   Project Details *
                 </label>
                 <textarea
+                  id="contact-message"
                   required
                   rows={3}
                   placeholder="Describe your project, objectives, technical requirements, or timeline..."
@@ -215,7 +317,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 rounded-xl bg-brand-navy hover:bg-brand-gold-hover disabled:opacity-60 text-white font-bold text-xs uppercase tracking-wider   flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed transition-all"
+                  className="w-full py-3.5 rounded-xl bg-cta hover:bg-cta-hover disabled:opacity-60 text-cta-text font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed transition-all"
                 >
                   {isSubmitting ? (
                     <>

@@ -28,7 +28,7 @@ export const StarCursorTrail: React.FC = () => {
 
     let animationFrameId: number;
     const particles: StarParticle[] = [];
-    const colors = ['#FFC107', '#F4B400', '#2563EB', '#60A5FA', '#38BDF8', '#FFFFFF', '#FDE047'];
+    const colors = ['#FFC107', '#F4B400', '#2563EB', '#3B82F6', '#FFFFFF', '#FFD54F'];
 
     const resizeCanvas = () => {
       if (!canvas) return;

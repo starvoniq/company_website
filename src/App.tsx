@@ -32,25 +32,35 @@ function ScrollToTop() {
 
 export function App() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+  const [contactService, setContactService] = useState('web-dev');
+
+  const openContactModal = (service = 'web-dev') => {
+    setContactService(service);
+    setIsContactModalOpen(true);
+  };
+
+  const closeContactModal = () => {
+    setIsContactModalOpen(false);
+  };
 
   return (
     <BrowserRouter>
-      <div className="relative flex min-h-screen flex-col bg-brand-gold font-sans text-brand-ink selection:bg-brand-cyan selection:text-brand-navy">
+      <div className="relative flex min-h-screen flex-col bg-page font-sans text-body selection:bg-accent/20 selection:text-heading">
         <StarCursorTrail />
         <ScrollToTop />
-        <Navbar onOpenContactModal={() => setIsContactModalOpen(true)} />
+        <Navbar onOpenContactModal={() => openContactModal('web-dev')} />
         
         <div className="grow">
           <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="/" element={<HomePage onOpenContactModal={openContactModal} />} />
+            <Route path="/services" element={<ServicesPage onOpenContactModal={openContactModal} />} />
+            <Route path="/portfolio" element={<PortfolioPage onOpenContactModal={openContactModal} />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPolicyPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-            <Route path="*" element={<HomePage />} />
+            <Route path="*" element={<HomePage onOpenContactModal={openContactModal} />} />
           </Routes>
         </div>
 
@@ -58,7 +68,8 @@ export function App() {
 
         <ContactModal
           isOpen={isContactModalOpen}
-          onClose={() => setIsContactModalOpen(false)}
+          onClose={closeContactModal}
+          defaultService={contactService}
         />
       </div>
     </BrowserRouter>
