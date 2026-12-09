@@ -104,6 +104,7 @@ export const projectsData: ProjectItem[] = [
     tag: 'POS • Inventory • Cash Flow',
     image: '/images/biasharasmart.jpg',
     description: 'A POS, inventory, and cash flow platform for businesses to track sales, stock, and profits effortlessly.',
+    domainId: 'software-engineering',
     link: '#',
   },
   {
@@ -113,6 +114,7 @@ export const projectsData: ProjectItem[] = [
     tag: 'Clean Energy Platform',
     image: '/images/hotflamesbiogas.png',
     description: 'Modern clean-energy platform providing biogas plant systems, installation, appliance setup, and sustainable agricultural support in Kenya.',
+    domainId: 'software-engineering',
     link: 'https://biogas-system-tau.vercel.app/',
   },
   {
@@ -122,6 +124,7 @@ export const projectsData: ProjectItem[] = [
     tag: 'E-Commerce Platform',
     image: '/images/kenyan-footwear.png',
     description: "Kenya's premium footwear e-commerce storefront showcasing authentic sneakers, formal shoes, boots, and luxury craftsmanship.",
+    domainId: 'software-engineering',
     link: 'https://j-master-cladswear.vercel.app/',
   },
   {
@@ -131,6 +134,7 @@ export const projectsData: ProjectItem[] = [
     tag: 'Commercial Platform',
     image: '/images/captain-glassmart.png',
     description: 'Comprehensive digital catalog and supplier platform for architectural glass, aluminium fittings, hardware tools, and building solutions.',
+    domainId: 'software-engineering',
     link: 'https://captain-glassmart-hardware.vercel.app',
   },
 ];
