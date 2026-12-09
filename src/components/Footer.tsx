@@ -6,7 +6,7 @@ import { YouTubeIcon, LinkedInIcon, TwitterXIcon, InstagramIcon } from './Social
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-white/10 bg-brand-navy pb-12 pt-16 text-xs text-slate-300">
+    <footer className="border-t border-white/10 bg-dark-panel pb-12 pt-16 text-xs text-dark-panel-text/75">
       <div className="page-container">
         
         {/* Main Footer Grid */}
@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-4 flex flex-col items-start pr-4">
             <StarVoniqLogo variant="dark" size="md" className="mb-4" />
             
-            <p className="text-slate-300 text-xs leading-relaxed max-w-sm mb-6">
+            <p className="text-dark-panel-text/75 text-xs leading-relaxed max-w-sm mb-6">
               Connecting software, data, AI, IoT, sensors, and embedded systems to solve real-world problems—from idea to deployment.
             </p>
 
@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-red-600 hover:border-red-600 hover:text-white border border-white/15 flex items-center justify-center text-slate-300 transition-all duration-200"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-red-600 hover:border-red-600 hover:text-white border border-white/15 flex items-center justify-center text-dark-panel-text/75 transition-all duration-200"
               >
                 <YouTubeIcon className="w-3.5 h-3.5" />
               </a>
@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-blue-700 hover:border-blue-700 hover:text-white border border-white/15 flex items-center justify-center text-slate-300 transition-all duration-200"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-blue-700 hover:border-blue-700 hover:text-white border border-white/15 flex items-center justify-center text-dark-panel-text/75 transition-all duration-200"
               >
                 <LinkedInIcon className="w-3.5 h-3.5" />
               </a>
@@ -45,7 +45,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Twitter / X"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-black hover:border-white/30 hover:text-white border border-white/15 flex items-center justify-center text-slate-300 transition-all duration-200"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-black hover:border-white/30 hover:text-white border border-white/15 flex items-center justify-center text-dark-panel-text/75 transition-all duration-200"
               >
                 <TwitterXIcon className="w-3.5 h-3.5" />
               </a>
@@ -54,7 +54,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-300 transition-colors hover:border-pink-600 hover:bg-pink-600 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-dark-panel-text/75 transition-colors hover:border-pink-600 hover:bg-pink-600 hover:text-white"
               >
                 <InstagramIcon className="w-3.5 h-3.5" />
               </a>
@@ -184,20 +184,20 @@ export const Footer: React.FC = () => {
               Let's Connect
             </h4>
             <ul className="space-y-3">
-              <li className="flex items-center gap-2 text-slate-300">
-                <Phone className="w-3.5 h-3.5 text-brand-gold shrink-0" />
-                <a href="tel:+254719688799" className="hover:text-brand-gold transition-colors">
+              <li className="flex items-center gap-2 text-dark-panel-text/75">
+                <Phone className="w-3.5 h-3.5 text-golden-yellow shrink-0" />
+                <a href="tel:+254719688799" className="hover:text-golden-yellow transition-colors">
                   +254719688799
                 </a>
               </li>
-              <li className="flex items-center gap-2 text-slate-300">
-                <Mail className="w-3.5 h-3.5 text-brand-gold shrink-0" />
-                <a href="mailto:starvoniq@gmail.com" className="hover:text-brand-gold transition-colors truncate">
+              <li className="flex items-center gap-2 text-dark-panel-text/75">
+                <Mail className="w-3.5 h-3.5 text-golden-yellow shrink-0" />
+                <a href="mailto:starvoniq@gmail.com" className="hover:text-golden-yellow transition-colors truncate">
                   starvoniq@gmail.com
                 </a>
               </li>
-              <li className="flex items-center gap-2 text-slate-300">
-                <MapPin className="w-3.5 h-3.5 text-brand-gold shrink-0" />
+              <li className="flex items-center gap-2 text-dark-panel-text/75">
+                <MapPin className="w-3.5 h-3.5 text-golden-yellow shrink-0" />
                 <span>Nairobi, Kenya</span>
               </li>
             </ul>

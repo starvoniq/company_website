@@ -46,18 +46,18 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
     <div className="section-container">
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:sticky lg:top-28 lg:col-span-4">
-          <span className="section-eyebrow font-mono text-brand-cyan">
+          <span className="section-eyebrow font-mono text-golden-yellow">
             CAPABILITIES
           </span>
           <h2 className="section-heading mb-5 text-white">
             Technology, without the noise.
           </h2>
-          <p className="mb-7 max-w-sm text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="mb-7 max-w-sm text-sm leading-relaxed text-dark-panel-text/75 sm:text-base">
             Start with the challenge. Bring in only the capabilities needed to solve it.
           </p>
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 text-sm font-bold text-brand-cyan transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-bold text-golden-yellow transition-colors hover:text-white"
           >
             View all services
             <ArrowRight className="h-4 w-4" />
@@ -68,10 +68,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           {capabilityGroups.map(({ Icon, ...group }) => (
             <article key={group.number} className="service-card group bg-brand-navy">
               <div className="mb-8 flex items-center justify-between">
-                <span className="font-mono text-xs tracking-widest text-slate-400">
+                <span className="font-mono text-xs tracking-widest text-dark-panel-text/60">
                   {group.number} / 04
                 </span>
-                <Icon aria-hidden="true" className="h-5 w-5 text-brand-cyan" />
+                <Icon aria-hidden="true" className="h-5 w-5 text-accent" />
               </div>
               <h3 className="mb-3 font-heading text-2xl font-bold text-white">
                 {group.title}
@@ -88,7 +88,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 type="button"
                 onClick={() => onSelectService?.(group.serviceId)}
                 aria-label={`Discuss ${group.title} with StarVoniq`}
-                className="mt-auto inline-flex items-center gap-2 self-start text-xs font-bold uppercase tracking-wider text-brand-cyan transition-colors hover:text-white"
+                className="mt-auto inline-flex items-center gap-2 self-start text-xs font-bold uppercase tracking-wider text-golden-yellow transition-colors hover:text-white"
               >
                 Discuss this capability
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

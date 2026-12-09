@@ -7,17 +7,17 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onStartProject, onViewWork }) => (
-  <section id="hero" className="scroll-mt-24 bg-brand-gold py-24 text-brand-navy sm:py-28">
+  <section id="hero" className="scroll-mt-24 bg-page py-24 text-heading sm:py-28">
     <div className="page-container">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="flex flex-col items-start text-left lg:col-span-6">
 
           <h1 className="mb-6 max-w-3xl text-5xl font-black leading-[0.98] tracking-tight text-brand-navy sm:text-6xl lg:text-7xl">
             Building Connected
-            <span className="block text-brand-obsidian">Technology.</span>
+            <span className="block text-accent">Technology.</span>
           </h1>
 
-          <p className="mb-8 max-w-xl text-base leading-relaxed text-brand-navy sm:text-lg">
+          <p className="mb-8 max-w-xl text-base leading-relaxed text-body sm:text-lg">
             Software, AI, IoT, and embedded systems—engineered together to solve real-world challenges.
           </p>
 
@@ -25,7 +25,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onViewWork }) => (
             <button
               type="button"
               onClick={onStartProject}
-              className="inline-flex items-center gap-3 bg-brand-navy px-6 py-4 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-obsidian focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+              className="inline-flex items-center gap-3 bg-cta px-6 py-4 text-xs font-bold uppercase tracking-wider text-cta-text transition-colors hover:bg-cta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Start a project
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -33,7 +33,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onViewWork }) => (
             <button
               type="button"
               onClick={onViewWork}
-              className="inline-flex items-center gap-3 border border-brand-navy px-6 py-4 text-xs font-bold uppercase tracking-wider text-brand-navy transition-colors hover:bg-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+              className="inline-flex items-center gap-3 border border-navy px-6 py-4 text-xs font-bold uppercase tracking-wider text-heading transition-colors hover:bg-soft-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Explore selected work
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

@@ -114,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-brand-gold/90 backdrop-blur-sm">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-divider/70 bg-white/90 backdrop-blur-sm">
       <div className="page-container flex min-h-16 items-center justify-between gap-6 py-2">
         <StarVoniqLogo size="sm" />
 
@@ -127,8 +127,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
               aria-current={activePath === link.href ? 'page' : undefined}
               className={`border-b-2 px-3 py-2 text-sm font-semibold transition-colors ${
                 activePath === link.href
-                  ? 'border-brand-blue text-white'
-                  : 'border-transparent text-slate-600 hover:text-brand-navy'
+                  ? 'border-accent text-accent'
+                  : 'border-transparent text-body hover:text-heading'
               }`}
             >
               {link.name}
@@ -157,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden"
+          className="border-t border-divider bg-white px-4 py-4 lg:hidden"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {navLinks.map((link) => (
@@ -169,7 +169,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContactModal }) => {
                 className={`rounded-lg px-3 py-3 text-sm font-semibold transition-colors ${
                   activePath === link.href
                     ? 'bg-blue-50 text-brand-blue'
-                    : 'text-slate-700 hover:bg-slate-50 hover:text-brand-navy'
+                    : 'text-body hover:bg-section-alt hover:text-heading'
                 }`}
               >
                 {link.name}

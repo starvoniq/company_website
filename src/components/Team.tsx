@@ -9,7 +9,7 @@ export const Team = () => {
           className="flex flex-col group text-left"
         >
           {/* Photo Frame with subtle rounded corners */}
-          <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100 transition-colors group-hover:border-brand-blue">
+          <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-lg border border-divider bg-section-alt transition-colors group-hover:border-accent">
             <img
               src={member.image}
               alt={member.name}
@@ -21,7 +21,7 @@ export const Team = () => {
           <h3 className="text-sm font-bold text-brand-navy leading-snug group-hover:text-brand-blue transition-colors">
             {member.name}
           </h3>
-          <p className="text-[11px] font-semibold text-white mb-3">
+          <p className="text-[11px] font-semibold text-charcoal mb-3">
             {member.role}
           </p>
         </div>

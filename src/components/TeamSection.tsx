@@ -3,7 +3,7 @@ import { Team } from './Team';
 
 export const TeamSection: React.FC = () => {
   return (
-    <section id="team" className="section-shell scroll-mt-24 overflow-hidden border-t-0 bg-brand-gold">
+    <section id="team" className="section-shell scroll-mt-24 overflow-hidden border-t-0 bg-section-alt">
       {/* Decorative dot matrix on right */}
       <div className="absolute top-1/3 right-6 hidden xl:grid grid-cols-6 gap-2 opacity-20 pointer-events-none">
         {Array.from({ length: 24 }).map((_, i) => (

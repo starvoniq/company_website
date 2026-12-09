@@ -4,7 +4,7 @@ import { Calendar, Clock, ArrowRight, User, BookOpen } from 'lucide-react';
 
 export const BlogPage: React.FC = () => {
   return (
-    <div className="pt-32 pb-24 text-left bg-white min-h-screen bg-tech-grid">
+    <div className="pt-32 pb-24 text-left bg-page min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Page Header */}
@@ -15,7 +15,7 @@ export const BlogPage: React.FC = () => {
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-navy tracking-tight leading-[1.08] mb-4">
             Technical Perspectives & Insights.
           </h1>
-          <p className="text-slate-600 text-base leading-relaxed font-normal">
+          <p className="text-body text-base leading-relaxed font-normal">
             Deep dives into connecting software, embedded devices, cloud data pipelines, and artificial intelligence architecture.
           </p>
         </div>
@@ -29,7 +29,7 @@ export const BlogPage: React.FC = () => {
                 className="p-6 rounded-xl bg-brand-canvas border border-brand-border hover:border-brand-blue/40 transition-all duration-300 flex flex-col justify-between group cursor-pointer  "
               >
                 <div>
-                  <div className="relative aspect-16/10 w-full rounded-2xl overflow-hidden bg-slate-100 mb-5 border border-brand-border">
+                  <div className="relative aspect-16/10 w-full rounded-2xl overflow-hidden bg-section-alt mb-5 border border-divider">
                     <img
                       src={post.image}
                       alt={post.title}
@@ -42,7 +42,7 @@ export const BlogPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 text-[11px] text-slate-500 mb-3">
+                  <div className="flex items-center gap-4 text-[11px] text-muted mb-3">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5 text-brand-blue" />
                       {post.date}
@@ -57,13 +57,13 @@ export const BlogPage: React.FC = () => {
                     {post.title}
                   </h2>
 
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                  <p className="text-xs sm:text-sm text-body leading-relaxed mb-6">
                     {post.excerpt}
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between pt-4 border-t border-brand-border">
-                  <div className="flex items-center gap-2 text-xs text-slate-700 font-medium">
+                  <div className="flex items-center gap-2 text-xs text-body font-medium">
                     <User className="w-3.5 h-3.5 text-brand-blue" />
                     <span>{post.author}</span>
                   </div>
@@ -82,7 +82,7 @@ export const BlogPage: React.FC = () => {
               <BookOpen className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-bold text-brand-navy mb-2">No Articles Published Yet</h3>
-            <p className="text-slate-600 text-sm leading-relaxed max-w-md mx-auto">
+            <p className="text-body text-sm leading-relaxed max-w-md mx-auto">
               Our engineering team is preparing technical insights and project deep-dives. Check back soon for new publications.
             </p>
           </div>
