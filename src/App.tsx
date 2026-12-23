@@ -11,6 +11,7 @@ import { AboutPage } from './pages/AboutPage';
 import { BlogPage } from './pages/BlogPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { SeasonalEffects } from './components/SeasonalEffects';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -46,6 +47,7 @@ export function App() {
   return (
     <BrowserRouter>
       <div className="relative flex min-h-screen flex-col bg-page font-sans text-body selection:bg-accent/20 selection:text-heading">
+      <SeasonalEffects />
         <StarCursorTrail />
         <ScrollToTop />
         <Navbar onOpenContactModal={() => openContactModal('web-dev')} />
